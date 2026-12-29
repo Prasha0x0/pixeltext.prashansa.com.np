@@ -1,0 +1,46 @@
+---
+import {existsSync} from 'node:fs';
+import config from '../../site.config.mjs';
+import '../styles/film.css';
+import menu from '../data/menu.json';
+const mistake=menu.words.reduce((a,b)=>a.confidence<b.confidence?a:b);
+const { film } = config;
+const portraits = film.chapters.filter(c => existsSync('public/film/'+c.id+'-portrait.webp')).map(c=>c.id);
+const focus = (film as typeof film & { focus?: string }).focus ?? 'right';
+---
+<section id="film" aria-labelledby="film-title" tabindex="0" data-focus={focus}>
+  <div class="film-screen">
+    <div class="film-art" aria-hidden="true">
+      <picture class="film-poster">
+        <source media="(max-width: 650px) and (orientation:portrait)" srcset="/film/tall.webp"/>
+        <img src="/film/wide.webp" width="1440" height="900" alt="" fetchpriority="high"/>
+      </picture>
+      <div class="film-stills" data-portraits={portraits.join(' ')}></div>
+    </div>
+    <div class="film-copy">
+      <h1 id="film-title">{config.name}</h1>
+      {film.chapters.map((chapter,i)=><div class="film-cue" hidden={i!==0}>
+        <h2>{chapter.title}</h2>
+        {chapter.id==='proof' ? <p class="proof-caption">The footer starts with <span lang="ne">सुकमेलको सुगन्ध</span>.<br/>The reader saw <strong>{mistake.text}</strong> at {mistake.confidence}% confidence.</p> : <p>{chapter.detail}</p>}
+      </div>)}
+      <a href="/lab/">Read a picture</a>
+    </div>
+
+    <div class="transport">
+      <button type="button" data-play hidden aria-label="Pause film">Pause</button>
+      <div class="scrub" hidden>
+        <label for="film-time">Film position</label><output for="film-time">{film.chapters[0].label}</output>
+        <input type="range" id="film-time" min="0" max={film.duration} step=".01" value="0" aria-valuetext={'0 seconds, '+film.chapters[0].label}/>
+        <div class="marks" aria-hidden="true">{film.chapters.map(c=><span data-time={c.start}></span>)}</div>
+      </div>
+      {config.pages.story && <a href="#story">Skip to the story</a>}
+      <details class="transcript">
+        <summary>Read the film</summary>
+        <div class="reading" role="region" aria-label="Film transcript" tabindex="0">
+          {film.chapters.map(c=><section><h2>{c.title}</h2><p>{c.detail} {c.reading}</p></section>)}
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+<script>import '../scripts/film';</script>

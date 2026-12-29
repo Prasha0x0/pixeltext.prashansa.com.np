@@ -1,0 +1,146 @@
+{
+  "english": [
+    {
+      "low": 0,
+      "high": 10,
+      "correct": 0,
+      "total": 2,
+      "accuracy": 0.0
+    },
+    {
+      "low": 10,
+      "high": 20,
+      "correct": 0,
+      "total": 3,
+      "accuracy": 0.0
+    },
+    {
+      "low": 20,
+      "high": 30,
+      "correct": 1,
+      "total": 2,
+      "accuracy": 0.5
+    },
+    {
+      "low": 30,
+      "high": 40,
+      "correct": 0,
+      "total": 8,
+      "accuracy": 0.0
+    },
+    {
+      "low": 40,
+      "high": 50,
+      "correct": 0,
+      "total": 5,
+      "accuracy": 0.0
+    },
+    {
+      "low": 50,
+      "high": 60,
+      "correct": 1,
+      "total": 4,
+      "accuracy": 0.25
+    },
+    {
+      "low": 60,
+      "high": 70,
+      "correct": 3,
+      "total": 6,
+      "accuracy": 0.5
+    },
+    {
+      "low": 70,
+      "high": 80,
+      "correct": 0,
+      "total": 5,
+      "accuracy": 0.0
+    },
+    {
+      "low": 80,
+      "high": 90,
+      "correct": 4,
+      "total": 5,
+      "accuracy": 0.8
+    },
+    {
+      "low": 90,
+      "high": 100,
+      "correct": 22,
+      "total": 22,
+      "accuracy": 1.0
+    }
+  ],
+  "nepali": [
+    {
+      "low": 0,
+      "high": 10,
+      "correct": 1,
+      "total": 2,
+      "accuracy": 0.5
+    },
+    {
+      "low": 10,
+      "high": 20,
+      "correct": 2,
+      "total": 4,
+      "accuracy": 0.5
+    },
+    {
+      "low": 20,
+      "high": 30,
+      "correct": 7,
+      "total": 8,
+      "accuracy": 0.875
+    },
+    {
+      "low": 30,
+      "high": 40,
+      "correct": 4,
+      "total": 5,
+      "accuracy": 0.8
+    },
+    {
+      "low": 40,
+      "high": 50,
+      "correct": 10,
+      "total": 11,
+      "accuracy": 0.909091
+    },
+    {
+      "low": 50,
+      "high": 60,
+      "correct": 9,
+      "total": 11,
+      "accuracy": 0.818182
+    },
+    {
+      "low": 60,
+      "high": 70,
+      "correct": 20,
+      "total": 23,
+      "accuracy": 0.869565
+    },
+    {
+      "low": 70,
+      "high": 80,
+      "correct": 30,
+      "total": 31,
+      "accuracy": 0.967742
+    },
+    {
+      "low": 80,
+      "high": 90,
+      "correct": 61,
+      "total": 63,
+      "accuracy": 0.968254
+    },
+    {
+      "low": 90,
+      "high": 100,
+      "correct": 841,
+      "total": 842,
+      "accuracy": 0.998812
+    }
+  ]
+}

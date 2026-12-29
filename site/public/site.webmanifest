@@ -1,0 +1,15 @@
+{
+  "name": "PixelText",
+  "short_name": "PixelText",
+  "description": "Lift English and Nepali words off a picture. Read locally in your browser and inspect the places where the reader slips.",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#f5f0e7",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

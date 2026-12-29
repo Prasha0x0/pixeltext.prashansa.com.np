@@ -1,0 +1,36 @@
+<section aria-labelledby="reader-title">
+<header><p class="eyebrow">The light table</p><h1 id="reader-title">Read a picture</h1><p>Choose the language on the page. The reading runs in this browser.</p></header>
+<noscript><p id="lab-loading">Turn on JavaScript to read a picture in this browser.</p></noscript>
+<div id="lab-controls" class="lab-columns" inert><div class="tools"><div class="intake">
+<label class="drop-target" for="files" id="choose"><span class="drop-symbol" aria-hidden="true">↓</span><strong>Drop a picture here</strong><span>or choose from your files</span>
+<input type="file" id="files" aria-label="Choose picture files" accept="image/*,.heic,.heif" multiple></label>
+<div class="alternate-inputs"><label class="camera-choice" for="camera">Take a photo
+<input type="file" id="camera" aria-label="Camera picture" accept="image/*" capture="environment"></label>
+<button id="paste" type="button">Paste a picture</button></div></div>
+<div class="controls">
+<label>Language<select id="language"><option value="eng">English</option><option value="nep">नेपाली · Nepali</option><option value="nep+eng">नेपाली + English</option><option value="fra">Français</option><option value="deu">Deutsch</option><option value="spa">Español</option><option value="ita">Italiano</option><option value="por">Português</option><option value="nld">Nederlands</option><option value="pol">Polski</option><option value="rus">Русский</option><option value="ara">العربية</option><option value="hin">हिन्दी</option><option value="chi_sim">简体中文</option><option value="chi_tra">繁體中文</option><option value="jpn">日本語</option><option value="kor">한국어</option></select></label>
+<label>Page layout<select id="layout">
+<option value="3">Automatic</option><option value="6">Text block</option><option value="4">Single column</option><option value="11">Sparse text</option><option value="7">Single line</option><option value="8">Single word</option>
+</select></label></div>
+<p id="pack">Language files load when you start reading.</p>
+<label><input type="checkbox" id="enhance"> Enhance contrast</label>
+<label><input type="checkbox" id="enlarge"> Enlarge small pictures</label>
+<label><input type="checkbox" id="animate" checked> Lift words after reading</label>
+<p>Settings apply when you add a picture or read it again.</p>
+<p>Or try a sample <button data-sample="article">Article</button> <button data-sample="receipt">Receipt</button> <button data-sample="quote">Reading note</button> <button data-sample="menu">Bilingual menu</button></p>
+<p aria-live="polite" id="notice"></p>
+<ul id="gallery" aria-label="Pictures"></ul>
+<button id="clear" hidden>Clear pictures</button>
+<p id="leave-note" hidden>Leaving this page can clear your pictures and extracted text. Copy or download the text first to keep it.</p>
+</div><div class="proof-space"><div class="reading-status"><p id="status" role="status">Add a picture to begin.</p>
+<a id="view-result" href="#result" hidden>View extracted text</a></div>
+<figure id="empty-proof" class="empty-proof"><button class="sample-card" data-sample="tea-card">
+<img src="/samples/tea-card.webp" alt="A bilingual tea card with a drawing of a tea shoot" width="980" height="680">
+<span>Read this Nepali tea card <b aria-hidden="true">↗</b></span></button></figure>
+<div class="preview" hidden><img alt="" id="photo"><svg id="boxes" aria-label="Recognized word boxes" role="img"></svg><canvas id="reading-effect" aria-hidden="true" hidden></canvas></div>
+<div id="inspection" hidden><label for="inspect-word">Inspect a word</label>
+<select id="inspect-word"></select><output id="word-detail" for="inspect-word"></output></div>
+<button id="run" disabled>Read again</button> <button id="replay" type="button" hidden>Replay the lift</button>
+<div id="result" tabindex="-1" hidden><label>Extracted text<textarea readonly rows="6" id="text"></textarea></label>
+<p id="stats"></p><p>Dashed amber boxes mark scores below 90. A score is the engine's estimate.</p>
+<button id="copy">Copy text</button> <button id="download">Download text</button></div></div></div></section>

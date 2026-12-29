@@ -1,0 +1,18 @@
+---
+import menu from '../data/menu.json';
+const {width:w,height:h}=menu;
+---
+<figure class="menu-plate">
+  <svg viewBox={`0 0 ${w*2} ${h}`} role="img" aria-labelledby="menu-title menu-detail">
+    <title id="menu-title">Ink on the left, the reading on the right</title>
+    <desc id="menu-detail">The lines connect the detected positions on the menu to the words that Tesseract returned. The dotted boxes show uncertain words.</desc>
+    <image href="/samples/menu.png" width={w} height={h}/>
+    <line x1={w} x2={w} y1="0" y2={h} stroke="#82bfc8" stroke-width="5"/>
+    {menu.words.map(({text,box:[x,y,r,b],confidence})=><g class:list={['menu-word',{uncertain:confidence<90}]}>
+      <rect x={x} y={y} width={r-x} height={b-y} />
+      <line x1={r} y1={b} x2={w+x} y2={b}/>
+      <text x={w+x} y={b} font-size={Math.max(21,(b-y)*.79)}>{text}</text>
+    </g>)}
+  </svg>
+  <figcaption>Original menu and extracted type. Each line starts at the edge of a recorded word box. <span lang="ne">चिया</span> means tea.</figcaption>
+</figure>

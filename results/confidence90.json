@@ -1,0 +1,10 @@
+{
+  "english": {
+    "correct": 0,
+    "total": 0
+  },
+  "nepali": {
+    "correct": 15,
+    "total": 15
+  }
+}

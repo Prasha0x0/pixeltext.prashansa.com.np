@@ -1,0 +1,21 @@
+---
+import rows from '../data/summary.json';
+const {settings=false,intervals=false}=Astro.props;
+const selected=rows.filter(r=>settings ? r.model==='best_int' : !r.enhance && !r.enlarge && r.model!=='fast' && r.lang!=='nep+eng');
+const pct=(v:number)=>(v*100).toFixed(2)+'%';
+const range=(values:number[])=>values.map(pct).join(' to ');
+---
+{!settings && <p id="comparison-scroll" class="comparison-scroll screen-only">Scroll the table to see the median columns.</p>}
+<div class="table-wrap" aria-describedby={settings ? undefined : 'comparison-scroll'} role="region" aria-label={settings?'Filter measurements':'Reader comparison'} tabindex="0"><table>
+<caption>{settings?'Tesseract settings, mean error per picture':intervals?'Baseline readers with bootstrap intervals for each estimate':'Baseline readers, filters off'}</caption>
+<thead><tr><th>Input</th><th>{settings?'Setting':'Reader'}</th><th>Mean CER</th><th>Mean WER</th>{!settings&&<><th>Median CER</th><th>Median WER</th></>}</tr></thead>
+<tbody>{selected.map(r=><tr><th>{r.corpus==='english'?'English crops':'Synthetic Nepali'}</th>
+<td>{settings ? [r.lang,r.enhance?'enhance':'',r.enlarge?'enlarge':''].filter(Boolean).join(' · ') : r.engine==='easyocr'?'EasyOCR':'Tesseract'}</td>
+{[r.cer,r.wer].map(metric=><td>{pct(metric.mean)}{intervals&&<small class="interval">{range(metric.mean_ci95)}</small>}</td>)}
+{!settings&&[r.cer,r.wer].map(metric=><td>{pct(metric.median)}{intervals&&<small class="interval">{range(metric.median_ci95)}</small>}</td>)}</tr>)}</tbody></table></div>
+<style>
+  .comparison-scroll {display:none}
+  @media screen and (max-width: 660px) {
+    .comparison-scroll {display:block;font-size:.85rem;color:var(--muted);margin:0 0 .4rem}
+  }
+</style>

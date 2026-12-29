@@ -1,0 +1,13 @@
+---
+import errors from '../data/errors.json';
+import credits from '../../../data/english/manifest.json';
+---
+<div class="error-gallery">{errors.map(item=>{
+  const credit=credits.find(c=>c.id===item.id);
+  // The original landing page for Class 68 is no longer available.
+  const source=credit?.id==='0040aa9c1660068e'
+    ? 'https://open-images-dataset.s3.amazonaws.com/train/'+credit.id+'.jpg' : credit?.source;
+  return <figure><div class="crop"><img loading="lazy" src={'/plates/'+item.id+'.png'} alt={'Reference text: '+item.reference}/></div>
+    <figcaption><span>{credit?'Photo crop':'Synthetic Nepali'}</span><b lang={credit?undefined:'ne'}>{item.reference}</b><span>Read as</span><samp lang={credit?undefined:'ne'}>{item.recognized}</samp>
+    {credit&&<small>Cropped from <a href={source}>{credit.title}</a> by {credit.author.replaceAll('&#x27;',"'")}. <a href={credit.license}>CC BY</a></small>}</figcaption></figure>
+})}</div>

@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "line-000",
+    "path": "data/nepali/line-000.png",
+    "text": "हिजो आँगनमा मैले पानी पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "clean",
+    "sha256": "51423a87cbab536c60a6a65a2e214f17aa64c280d0c254450c250e51691f474c"
+  },
+  {
+    "id": "line-001",
+    "path": "data/nepali/line-001.png",
+    "text": "आज आँगनमा मैले गीत सुनेँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 38,
+    "condition": "low contrast",
+    "sha256": "be1923d71afe1e4403fa3c6d3bd4ed851b1eeaf2fccc0b809418c1b9cac846e4"
+  },
+  {
+    "id": "line-002",
+    "path": "data/nepali/line-002.png",
+    "text": "बिहान बगैँचामा मैले खाना खाएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "clean",
+    "sha256": "0294701782d60ba1cd11d4f329b2b839603f5ba59aa3ce75e9a83453b3b1e2e9"
+  },
+  {
+    "id": "line-003",
+    "path": "data/nepali/line-003.png",
+    "text": "दिउँसो गाउँमा मैले गीत सुनेँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "low contrast",
+    "sha256": "fdc9f2c8590d529d0ecd5c57dce0bf18ab953366ce9ff09261a5aebaaa5f30a6"
+  },
+  {
+    "id": "line-004",
+    "path": "data/nepali/line-004.png",
+    "text": "दिउँसो भान्सामा मैले गीत सुनेँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 27,
+    "condition": "rotated",
+    "sha256": "e4066088aacd5b78ca83c4c53c48c97c8d586f2a76f0d8cfe2a14800767ec20e"
+  },
+  {
+    "id": "line-005",
+    "path": "data/nepali/line-005.png",
+    "text": "आज आँगनमा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "clean",
+    "sha256": "95ebf0170f5ba96b8bcb8b15ee1113e5eecbd8f8ee19b979be498d57e1e76978"
+  },
+  {
+    "id": "line-006",
+    "path": "data/nepali/line-006.png",
+    "text": "दिउँसो आँगनमा मैले गीत सुनेँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 38,
+    "condition": "rotated",
+    "sha256": "b41842cde74dc1135672afe53a87792f475b93bbbc5f9e93917a80f255711ab9"
+  },
+  {
+    "id": "line-007",
+    "path": "data/nepali/line-007.png",
+    "text": "दिउँसो आँगनमा मैले चिया पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "rotated",
+    "sha256": "20c3dd501e360f1e4c0f914ccee93aee1699c0a2ed83b699b2188d8f21608beb"
+  },
+  {
+    "id": "line-008",
+    "path": "data/nepali/line-008.png",
+    "text": "दिउँसो आँगनमा मैले खाना खाएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 18,
+    "condition": "clean",
+    "sha256": "83cd58fcf2934a0a3becaf45bc7f7296c4833d550deba30032c47481f2444131"
+  },
+  {
+    "id": "line-009",
+    "path": "data/nepali/line-009.png",
+    "text": "आज पसलमा मैले गीत सुनेँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 38,
+    "condition": "low contrast",
+    "sha256": "1a8ead1708c2227a4df100b8f2c5130789dd97f3ee5fe00f8f28559339f2d517"
+  },
+  {
+    "id": "line-010",
+    "path": "data/nepali/line-010.png",
+    "text": "आज कोठामा मैले चिया पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "clean",
+    "sha256": "e51c9d7c6c80b772c805255ccca06c5ee6193ce6d5e0aff2290a34dc28da6e2b"
+  },
+  {
+    "id": "line-011",
+    "path": "data/nepali/line-011.png",
+    "text": "दिउँसो बगैँचामा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "blurred",
+    "sha256": "ee8c3d0718f5ccdb8609260caf5db4c1492d780307f04bb82649a1cea766e634"
+  },
+  {
+    "id": "line-012",
+    "path": "data/nepali/line-012.png",
+    "text": "दिउँसो कोठामा मैले खाना खाएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "clean",
+    "sha256": "212147b375397691e471247df50e383ba961db0dc832dc5db89e95604beb15a7"
+  },
+  {
+    "id": "line-013",
+    "path": "data/nepali/line-013.png",
+    "text": "बिहान आँगनमा मैले पानी पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 38,
+    "condition": "clean",
+    "sha256": "1f0cb166248823b3b42d830cc5a11e15ad86b6cac9754f46cd6797c854d0a302"
+  },
+  {
+    "id": "line-014",
+    "path": "data/nepali/line-014.png",
+    "text": "साँझ बजारमा मैले गीत सुनेँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "blurred",
+    "sha256": "0b771cb1c86a818eba0695bbb11c50eb3680d8d9aced4f02d06135d9955da629"
+  },
+  {
+    "id": "line-015",
+    "path": "data/nepali/line-015.png",
+    "text": "आज विद्यालयमा मैले गीत सुनेँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "low contrast",
+    "sha256": "b1d733233e6f0c4054cee4bcdc574b782a88f500cae6dd4c1f503adef68d5c48"
+  },
+  {
+    "id": "line-016",
+    "path": "data/nepali/line-016.png",
+    "text": "दिउँसो बजारमा मैले चिया पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 38,
+    "condition": "low contrast",
+    "sha256": "58e64eb0c9bcf83a5663bef8fefbe973b258e9f87ed5a17505d03f29365ff7ac"
+  },
+  {
+    "id": "line-017",
+    "path": "data/nepali/line-017.png",
+    "text": "आज गाउँमा मैले गीत सुनेँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 27,
+    "condition": "low contrast",
+    "sha256": "eedf8da99d8ec4e6e4f2341f25ba8c8c17374871851997d8ca7223313cbeb7b6"
+  },
+  {
+    "id": "line-018",
+    "path": "data/nepali/line-018.png",
+    "text": "हिजो बजारमा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "rotated",
+    "sha256": "167c0d4c94500173953d4fe15ea7af0ce2b3df2f687327c49c36e134809c2aa1"
+  },
+  {
+    "id": "line-019",
+    "path": "data/nepali/line-019.png",
+    "text": "दिउँसो आँगनमा मैले पानी पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "clean",
+    "sha256": "2328d322fcb2e744942fe9ea3524a99bd429aa8ee84fad5faa52d1871c580e1d"
+  },
+  {
+    "id": "line-020",
+    "path": "data/nepali/line-020.png",
+    "text": "बिहान कोठामा मैले गीत सुनेँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "blurred",
+    "sha256": "b1890f981279fe599e09cf7ae5c98b45aa8ef1acc36e0e998945a5e285e9ada0"
+  },
+  {
+    "id": "line-021",
+    "path": "data/nepali/line-021.png",
+    "text": "दिउँसो पसलमा मैले चिया पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "rotated",
+    "sha256": "47ba06729bf5d9cc5cfdd7be80c2edf2f158b24695e1960bf79ff31a3c3c8ee3"
+  },
+  {
+    "id": "line-022",
+    "path": "data/nepali/line-022.png",
+    "text": "साँझ सहरमा मैले चिया पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "rotated",
+    "sha256": "c70c3c8cd6ac3466bec059e28ab1666a5b1b9365223b2076bb868a7247b24254"
+  },
+  {
+    "id": "line-023",
+    "path": "data/nepali/line-023.png",
+    "text": "दिउँसो गाउँमा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "blurred",
+    "sha256": "60bf4f9e02bb66083f8204a99c3675e5d3ffc03335c089cefdd986bf4f453b4e"
+  },
+  {
+    "id": "line-024",
+    "path": "data/nepali/line-024.png",
+    "text": "साँझ पसलमा मैले गीत सुनेँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 18,
+    "condition": "rotated",
+    "sha256": "802ab5a9ce80ab03afbe8f289eb8a14791183c2999507de28a0a37d257db0e25"
+  },
+  {
+    "id": "line-025",
+    "path": "data/nepali/line-025.png",
+    "text": "बिहान सहरमा मैले पानी पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 38,
+    "condition": "clean",
+    "sha256": "15f5a42663bae65710c283ec2eae5e444a4a3dadeaddbe84039dfaba9af5fde2"
+  },
+  {
+    "id": "line-026",
+    "path": "data/nepali/line-026.png",
+    "text": "आज घरमा मैले चिया पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "clean",
+    "sha256": "e1b3882230e5db941a5c5f1dcaee007432734406bdf476bbb9e09b30924361fe"
+  },
+  {
+    "id": "line-027",
+    "path": "data/nepali/line-027.png",
+    "text": "बिहान बजारमा मैले चिया पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "blurred",
+    "sha256": "5e00152722b66bb47f66caa21356a1b465787cda8f43886c40b26a86c8b40aba"
+  },
+  {
+    "id": "line-028",
+    "path": "data/nepali/line-028.png",
+    "text": "आज सहरमा मैले पानी पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "blurred",
+    "sha256": "008f3bf7c9ac30bd9ac2471a6c080fe6b67b0e87507c116a849587b56c2cf8ec"
+  },
+  {
+    "id": "line-029",
+    "path": "data/nepali/line-029.png",
+    "text": "हिजो आँगनमा मैले खाना खाएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "rotated",
+    "sha256": "869d33220f7a4707739e448018b5112cdfcd42715cafedf00bc4ef37d79ede3f"
+  },
+  {
+    "id": "line-030",
+    "path": "data/nepali/line-030.png",
+    "text": "हिजो कोठामा मैले खाना खाएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 27,
+    "condition": "rotated",
+    "sha256": "363cc3b738a34e3f4aa6b20590511f30525e93f269fd4456d392f70e15fffbb8"
+  },
+  {
+    "id": "line-031",
+    "path": "data/nepali/line-031.png",
+    "text": "हिजो बगैँचामा मैले खाना खाएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 18,
+    "condition": "rotated",
+    "sha256": "41ea32e8254b2589e63164a6e4c3fc0765bf60c4a72685cb7eab1f87ab5d1651"
+  },
+  {
+    "id": "line-032",
+    "path": "data/nepali/line-032.png",
+    "text": "हिजो पसलमा मैले गीत सुनेँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "rotated",
+    "sha256": "44666f32b3cfe0e8a714d6491195fdfbf22a47228c2407e57caeaf97185634dc"
+  },
+  {
+    "id": "line-033",
+    "path": "data/nepali/line-033.png",
+    "text": "साँझ विद्यालयमा मैले खाना खाएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 38,
+    "condition": "rotated",
+    "sha256": "c0c318a9e554a437c378a6f90ac5220b12b9eccdb7d6427626bde129acce5493"
+  },
+  {
+    "id": "line-034",
+    "path": "data/nepali/line-034.png",
+    "text": "बिहान कोठामा मैले पानी पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 38,
+    "condition": "blurred",
+    "sha256": "7411b3d0ebf0aaf3dd275f75142225c21eb7ceb7d5ebbb22a4c925522e78dd38"
+  },
+  {
+    "id": "line-035",
+    "path": "data/nepali/line-035.png",
+    "text": "साँझ विद्यालयमा मैले गीत सुनेँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 27,
+    "condition": "low contrast",
+    "sha256": "f0949e242c9e1a2cd08210169b636574717bcb23fecdaee42ca6a92ae26d449a"
+  },
+  {
+    "id": "line-036",
+    "path": "data/nepali/line-036.png",
+    "text": "दिउँसो कोठामा मैले पानी पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 18,
+    "condition": "rotated",
+    "sha256": "6d8ee7e9a2cdba772ad64ac609204ccf668e4abd086c090f2ebb4351c6297bb4"
+  },
+  {
+    "id": "line-037",
+    "path": "data/nepali/line-037.png",
+    "text": "हिजो भान्सामा मैले चिया पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "clean",
+    "sha256": "cadcb6592af454949799d275566624f8199092c742ae58b514506e941936dbe9"
+  },
+  {
+    "id": "line-038",
+    "path": "data/nepali/line-038.png",
+    "text": "दिउँसो भान्सामा मैले चिया पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "low contrast",
+    "sha256": "681757d15383e52b5b311b7050e8a6708d97affdfc85aece876c58260ac34e15"
+  },
+  {
+    "id": "line-039",
+    "path": "data/nepali/line-039.png",
+    "text": "दिउँसो पसलमा मैले पानी पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 38,
+    "condition": "clean",
+    "sha256": "b09b5ccc8830d505c836c51a1b022226f15359e0e04af47d22bce1259cd3f8d0"
+  },
+  {
+    "id": "line-040",
+    "path": "data/nepali/line-040.png",
+    "text": "हिजो बजारमा मैले खाना खाएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 27,
+    "condition": "rotated",
+    "sha256": "2f6fe139497c7b07775e27fdd8fddd0916b9e0854a841e8d94bf1be4258adbe3"
+  },
+  {
+    "id": "line-041",
+    "path": "data/nepali/line-041.png",
+    "text": "आज गाउँमा मैले चिया पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 27,
+    "condition": "blurred",
+    "sha256": "b5b092c3584f45b0a0845d9a33990d24163de318fe22af2d169a26b21a762658"
+  },
+  {
+    "id": "line-042",
+    "path": "data/nepali/line-042.png",
+    "text": "बिहान भान्सामा मैले चिया पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 38,
+    "condition": "blurred",
+    "sha256": "eb5a95b011df672eaae08e2ced89887d84bffca6c088f61d8e6eaafffa5f1ea6"
+  },
+  {
+    "id": "line-043",
+    "path": "data/nepali/line-043.png",
+    "text": "बिहान कोठामा मैले चिया पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 38,
+    "condition": "rotated",
+    "sha256": "ae4612b1cb29af98f6c88717b64d234535f0a81e2267c873d0dc4af74d02d999"
+  },
+  {
+    "id": "line-044",
+    "path": "data/nepali/line-044.png",
+    "text": "हिजो विद्यालयमा मैले गीत सुनेँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 27,
+    "condition": "rotated",
+    "sha256": "af44250c2c5ff586b19ead159a3b8a44724f3ce1f4ebde07266abfc6e7a46a7b"
+  },
+  {
+    "id": "line-045",
+    "path": "data/nepali/line-045.png",
+    "text": "आज भान्सामा मैले पानी पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "rotated",
+    "sha256": "d0f28d77e5ec21bd9321d6be9c62ea88c97d342f1b3b07ac2df4d111bb8ea0b5"
+  },
+  {
+    "id": "line-046",
+    "path": "data/nepali/line-046.png",
+    "text": "साँझ सहरमा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "low contrast",
+    "sha256": "5d3dd5ebe930e8f1cb4516e981dc24187989a33cca51c44b2fce6f39aa469edf"
+  },
+  {
+    "id": "line-047",
+    "path": "data/nepali/line-047.png",
+    "text": "हिजो गाउँमा मैले गीत सुनेँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "blurred",
+    "sha256": "9a7e82d07eb68aed87b8fc2db1a8dd45053417d89336529be79efaca816371dd"
+  },
+  {
+    "id": "line-048",
+    "path": "data/nepali/line-048.png",
+    "text": "साँझ घरमा मैले चिया पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "rotated",
+    "sha256": "ef671cc89026651ecdd95157969d3d811ee047fb094e9270023abed2b81efdd8"
+  },
+  {
+    "id": "line-049",
+    "path": "data/nepali/line-049.png",
+    "text": "आज विद्यालयमा मैले खाना खाएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 27,
+    "condition": "clean",
+    "sha256": "48c1122f72057bc8ce84533a78362e41e2112bc54139963880b749ec4efd8af4"
+  },
+  {
+    "id": "line-050",
+    "path": "data/nepali/line-050.png",
+    "text": "आज भान्सामा मैले खाना खाएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "low contrast",
+    "sha256": "08ea4740b8880b3a51acf82bd633369cf0ca0a7070e36c6f1caf20931ec397ce"
+  },
+  {
+    "id": "line-051",
+    "path": "data/nepali/line-051.png",
+    "text": "हिजो भान्सामा मैले पानी पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 18,
+    "condition": "blurred",
+    "sha256": "7e4401363dc4992f55d26aec2fd1e7688d2d63220399b481ac9d3eadb7fcdbf5"
+  },
+  {
+    "id": "line-052",
+    "path": "data/nepali/line-052.png",
+    "text": "बिहान आँगनमा मैले चिया पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "low contrast",
+    "sha256": "7a7a2609d8a4ee520552584c883ca8546eb2669ff88fc47638a21fde1149cb8d"
+  },
+  {
+    "id": "line-053",
+    "path": "data/nepali/line-053.png",
+    "text": "बिहान विद्यालयमा मैले चिया पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "rotated",
+    "sha256": "3eb6fb28b22f37e26551ff248f8377c74f6b585d78b276c39d2cc4c735dd09ec"
+  },
+  {
+    "id": "line-054",
+    "path": "data/nepali/line-054.png",
+    "text": "साँझ भान्सामा मैले चिया पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "clean",
+    "sha256": "2a3c44404b700e724d7fc0886dcbebfc323c5a85556081a7cd6736aa970f3d3f"
+  },
+  {
+    "id": "line-055",
+    "path": "data/nepali/line-055.png",
+    "text": "हिजो बगैँचामा मैले चिया पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 18,
+    "condition": "blurred",
+    "sha256": "ada3f9eae18902c20c9d45f9a4e8608d4bdebff0743ad86c6723989a091655a4"
+  },
+  {
+    "id": "line-056",
+    "path": "data/nepali/line-056.png",
+    "text": "आज बजारमा मैले पानी पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 38,
+    "condition": "rotated",
+    "sha256": "194cbed84a5e84500cd02d83e7bc6f450cc1465134f13deab05ac7bb33144a1d"
+  },
+  {
+    "id": "line-057",
+    "path": "data/nepali/line-057.png",
+    "text": "दिउँसो विद्यालयमा मैले खाना खाएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 18,
+    "condition": "low contrast",
+    "sha256": "c25a15e48697c81055b331c0209623eb10c27751617b92a32f45f6db718313e7"
+  },
+  {
+    "id": "line-058",
+    "path": "data/nepali/line-058.png",
+    "text": "आज गाउँमा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "blurred",
+    "sha256": "66e7c93d6214be5be13075080266125d0cf24d0c6e57f2d53287cd170a79e5d2"
+  },
+  {
+    "id": "line-059",
+    "path": "data/nepali/line-059.png",
+    "text": "साँझ भान्सामा मैले खाना खाएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 18,
+    "condition": "blurred",
+    "sha256": "7f5328b31d22f92edeebacc0817581490deecffbe43305049de8e37e8ba3dc27"
+  },
+  {
+    "id": "line-060",
+    "path": "data/nepali/line-060.png",
+    "text": "साँझ आँगनमा मैले खाना खाएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 38,
+    "condition": "blurred",
+    "sha256": "cff14f80a9612cdba224ed7e59a197656ecedd22b7e0ff01d04c850a122fc079"
+  },
+  {
+    "id": "line-061",
+    "path": "data/nepali/line-061.png",
+    "text": "साँझ भान्सामा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "rotated",
+    "sha256": "49e3709a1a428a7c982d34c58c00bd322aa314e00087053bbf09a9a8b43c876e"
+  },
+  {
+    "id": "line-062",
+    "path": "data/nepali/line-062.png",
+    "text": "दिउँसो बगैँचामा मैले गीत सुनेँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 38,
+    "condition": "rotated",
+    "sha256": "79ad5c10aee12541abf6bce9b7dc188f62e63a74dca841ba7b4000ef00ad81ea"
+  },
+  {
+    "id": "line-063",
+    "path": "data/nepali/line-063.png",
+    "text": "हिजो गाउँमा मैले पानी पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 38,
+    "condition": "clean",
+    "sha256": "4db081fbb02362ca5a63280fa9d87528c321a9622b6b3a4bccd99f45110e86dd"
+  },
+  {
+    "id": "line-064",
+    "path": "data/nepali/line-064.png",
+    "text": "दिउँसो सहरमा मैले गीत सुनेँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "blurred",
+    "sha256": "5a165a0a8c33eebdc8a9eac5801eea451a3c5a0e294bc37e9cdee504e0260516"
+  },
+  {
+    "id": "line-065",
+    "path": "data/nepali/line-065.png",
+    "text": "बिहान पसलमा मैले चिया पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 18,
+    "condition": "clean",
+    "sha256": "b0e823b75dffc916c7efb30f9dabdb2863e9be837c60bf5f00bf4c3576fbeec8"
+  },
+  {
+    "id": "line-066",
+    "path": "data/nepali/line-066.png",
+    "text": "हिजो सहरमा मैले चिया पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 38,
+    "condition": "blurred",
+    "sha256": "9256d5b673d50c974fabd534902daaf4c086b66207f68167459f2fa67d0dc773"
+  },
+  {
+    "id": "line-067",
+    "path": "data/nepali/line-067.png",
+    "text": "बिहान घरमा मैले खाना खाएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "rotated",
+    "sha256": "2a1c68f13056a2b4b88c56affcbd02459a077fa83db637276d918bafd36992c0"
+  },
+  {
+    "id": "line-068",
+    "path": "data/nepali/line-068.png",
+    "text": "बिहान बजारमा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "low contrast",
+    "sha256": "52099f5a190e2e2226b1749c4a61393bbe9898d4b87fdbc828601723bda86585"
+  },
+  {
+    "id": "line-069",
+    "path": "data/nepali/line-069.png",
+    "text": "दिउँसो कोठामा मैले चिया पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "clean",
+    "sha256": "01ab8ca7120940cdf33b177126d87df166349df8e3f598a857b5b5d30b10fbdd"
+  },
+  {
+    "id": "line-070",
+    "path": "data/nepali/line-070.png",
+    "text": "आज कोठामा मैले गीत सुनेँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "clean",
+    "sha256": "7a15e1189a2e24b927d3ed58e5a24230af0bfd8e74544147b6e1a237347557e5"
+  },
+  {
+    "id": "line-071",
+    "path": "data/nepali/line-071.png",
+    "text": "दिउँसो विद्यालयमा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "rotated",
+    "sha256": "ea2acca20e9bc993def2cb594d77898ca27e7e8f461ccbc48bd81f8f53629d70"
+  },
+  {
+    "id": "line-072",
+    "path": "data/nepali/line-072.png",
+    "text": "बिहान घरमा मैले पानी पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "low contrast",
+    "sha256": "965b81e03fee10a32ff04b66963f594cc153e8050885ea9bd12a89b3b270d380"
+  },
+  {
+    "id": "line-073",
+    "path": "data/nepali/line-073.png",
+    "text": "हिजो आँगनमा मैले गीत सुनेँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "blurred",
+    "sha256": "059d6ca7efe6e096583f82bd9f7cf0d97e1044d9aff3d06c9d4f39289a319ecb"
+  },
+  {
+    "id": "line-074",
+    "path": "data/nepali/line-074.png",
+    "text": "हिजो सहरमा मैले पानी पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 18,
+    "condition": "low contrast",
+    "sha256": "ba0e8fcd3b2b546e605e5623d6e2be2a453663fb5a1f5fb5c221e7852c0c0d31"
+  },
+  {
+    "id": "line-075",
+    "path": "data/nepali/line-075.png",
+    "text": "बिहान सहरमा मैले खाना खाएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "low contrast",
+    "sha256": "cdab8340d04edda4cf09505226ea89af02b385f0edc9dccbd0dd82938b0bb239"
+  },
+  {
+    "id": "line-076",
+    "path": "data/nepali/line-076.png",
+    "text": "दिउँसो घरमा मैले खाना खाएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "low contrast",
+    "sha256": "6fe26663cd0d962a17a538b1c0a83e1743ce284afc8c7f9c9e56d116da2374d8"
+  },
+  {
+    "id": "line-077",
+    "path": "data/nepali/line-077.png",
+    "text": "बिहान विद्यालयमा मैले गीत सुनेँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "rotated",
+    "sha256": "82accb68c1442665a11ea30b09d29832fdfe0f3428f7e392d64abd919c3f585f"
+  },
+  {
+    "id": "line-078",
+    "path": "data/nepali/line-078.png",
+    "text": "साँझ गाउँमा मैले खाना खाएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "low contrast",
+    "sha256": "c1730a253c6f03aff24f5f04ff62a315b70ffaf549ea65c8287fcddfa24ab6c5"
+  },
+  {
+    "id": "line-079",
+    "path": "data/nepali/line-079.png",
+    "text": "साँझ कोठामा मैले खाना खाएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "low contrast",
+    "sha256": "e7712c4ee49a5fb94fae9972c5dfaa6ef2e50002395624faa5e2832a840bdaa1"
+  },
+  {
+    "id": "line-080",
+    "path": "data/nepali/line-080.png",
+    "text": "हिजो गाउँमा मैले खाना खाएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "blurred",
+    "sha256": "37c09d3e59d670cc44a3cf717e4c71f4e6abd43ac8a0aa497c7a57ef2cb3eb12"
+  },
+  {
+    "id": "line-081",
+    "path": "data/nepali/line-081.png",
+    "text": "आज सहरमा मैले चिया पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "rotated",
+    "sha256": "ad7b573ddad4b5f231d569239f7fd63f61d40dfcb3c1f73119dbb8b75539b498"
+  },
+  {
+    "id": "line-082",
+    "path": "data/nepali/line-082.png",
+    "text": "दिउँसो सहरमा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "rotated",
+    "sha256": "5a76b8362362a3c9e2839ee5f1376ea14b8ac0d3986a9f50cb889bfaec08a859"
+  },
+  {
+    "id": "line-083",
+    "path": "data/nepali/line-083.png",
+    "text": "साँझ पसलमा मैले खाना खाएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 27,
+    "condition": "rotated",
+    "sha256": "e30ad2b18120ac49a27777887a15567a2247c2de21043c03093ec140a99dc140"
+  },
+  {
+    "id": "line-084",
+    "path": "data/nepali/line-084.png",
+    "text": "हिजो सहरमा मैले खाना खाएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "low contrast",
+    "sha256": "e2bba6969cc5272a9be672b6f50d6bee3342696b43190c707bbbb218d03b78b7"
+  },
+  {
+    "id": "line-085",
+    "path": "data/nepali/line-085.png",
+    "text": "साँझ कोठामा मैले चिया पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 27,
+    "condition": "clean",
+    "sha256": "b755fe87f8dcd075250454adb1e7d3a254f2c8dc0ac7a0f52342e96010b18542"
+  },
+  {
+    "id": "line-086",
+    "path": "data/nepali/line-086.png",
+    "text": "हिजो भान्सामा मैले खाना खाएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "low contrast",
+    "sha256": "c411f2b928dec666cd5a7788818ff9c5f9349ef50a18eb6d2df315bf404b72b8"
+  },
+  {
+    "id": "line-087",
+    "path": "data/nepali/line-087.png",
+    "text": "बिहान आँगनमा मैले खाना खाएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "blurred",
+    "sha256": "e2bccae0e0258548a8498ca5615d52e034142f881cfaec38751e149aff319ea6"
+  },
+  {
+    "id": "line-088",
+    "path": "data/nepali/line-088.png",
+    "text": "आज कोठामा मैले पानी पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 27,
+    "condition": "clean",
+    "sha256": "02527757d9c9d4a85092d07dc43ab51d7f534dce5b258d266c2cecbc5e6a72ed"
+  },
+  {
+    "id": "line-089",
+    "path": "data/nepali/line-089.png",
+    "text": "साँझ गाउँमा मैले पानी पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "rotated",
+    "sha256": "57a453e782ef2ea9d6d7c6faf47c608d03130e24d667140f1a2a588afde99254"
+  },
+  {
+    "id": "line-090",
+    "path": "data/nepali/line-090.png",
+    "text": "आज घरमा मैले खाना खाएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "rotated",
+    "sha256": "77d13217bed703b6d44c495483fd1d0d7e6ac061c6898fd3397e4fddba64b356"
+  },
+  {
+    "id": "line-091",
+    "path": "data/nepali/line-091.png",
+    "text": "हिजो विद्यालयमा मैले पानी पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 27,
+    "condition": "blurred",
+    "sha256": "7bb7d819d2ac8e3e60e2a6342aff1ee018ee37b0272c70b17234c4215b686fbc"
+  },
+  {
+    "id": "line-092",
+    "path": "data/nepali/line-092.png",
+    "text": "दिउँसो घरमा मैले चिया पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 38,
+    "condition": "low contrast",
+    "sha256": "04531dd16ca8cef0ca4f7f7ca9c2c3fcf93589c7fc82cdfabfdc2f51adf25c9b"
+  },
+  {
+    "id": "line-093",
+    "path": "data/nepali/line-093.png",
+    "text": "साँझ कोठामा मैले गीत सुनेँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "clean",
+    "sha256": "7e8ecd734805b4c374e0fa7ce94724253a8e5bd41c1ef3cba2d033ab18b99579"
+  },
+  {
+    "id": "line-094",
+    "path": "data/nepali/line-094.png",
+    "text": "बिहान गाउँमा मैले पानी पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 38,
+    "condition": "clean",
+    "sha256": "faf1d502f54d8cbb5a6161d8b6a66780b47a25e6c6bf180bf35c483b83ac31d5"
+  },
+  {
+    "id": "line-095",
+    "path": "data/nepali/line-095.png",
+    "text": "आज बगैँचामा मैले पानी पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "clean",
+    "sha256": "f8470892325f4e459badbcdd37b57895c0043ee3383090182d91bb48471b1727"
+  },
+  {
+    "id": "line-096",
+    "path": "data/nepali/line-096.png",
+    "text": "साँझ बगैँचामा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "blurred",
+    "sha256": "0bd621f784206efc41694d930cca574b5a336d29dd9cfce1dfa197d55a57e038"
+  },
+  {
+    "id": "line-097",
+    "path": "data/nepali/line-097.png",
+    "text": "आज पसलमा मैले खाना खाएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "low contrast",
+    "sha256": "7b717260bbaf880655546717b748dc8294d7d99426bcf2abab0b37a8cda14b01"
+  },
+  {
+    "id": "line-098",
+    "path": "data/nepali/line-098.png",
+    "text": "बिहान भान्सामा मैले खाना खाएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 27,
+    "condition": "low contrast",
+    "sha256": "e1e70f94efcefc1c9d2f7aa0128ebc44b66731675efef5e30041af7c2161a43e"
+  },
+  {
+    "id": "line-099",
+    "path": "data/nepali/line-099.png",
+    "text": "दिउँसो कोठामा मैले गीत सुनेँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "low contrast",
+    "sha256": "5c919f02486324d632e3001d7001fda78d8a24581b5325950c47911724c4770e"
+  },
+  {
+    "id": "line-100",
+    "path": "data/nepali/line-100.png",
+    "text": "दिउँसो बजारमा मैले गीत सुनेँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 38,
+    "condition": "blurred",
+    "sha256": "0a75879b8d7f58730ef040d0a3de57b0fa5c4dddc0979b0284c6e3c1b0ab18ee"
+  },
+  {
+    "id": "line-101",
+    "path": "data/nepali/line-101.png",
+    "text": "साँझ विद्यालयमा मैले चिया पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 38,
+    "condition": "blurred",
+    "sha256": "d8fd6f8670172d594da981597134eaefd699f05b4e304e6a9e989390d81d0ede"
+  },
+  {
+    "id": "line-102",
+    "path": "data/nepali/line-102.png",
+    "text": "आज विद्यालयमा मैले चिया पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 38,
+    "condition": "clean",
+    "sha256": "99edfd98895240ae0277ae46acee0fef1db49bad3699c74a0ccc21974609732a"
+  },
+  {
+    "id": "line-103",
+    "path": "data/nepali/line-103.png",
+    "text": "दिउँसो बजारमा मैले खाना खाएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "low contrast",
+    "sha256": "63813a3e16bb620d1a20e6626bdd680f0adee1f1431230035c86aaa2b4c14cc9"
+  },
+  {
+    "id": "line-104",
+    "path": "data/nepali/line-104.png",
+    "text": "हिजो घरमा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "clean",
+    "sha256": "546d49ad40c29215545b7f7fc39df2ca84c720e57d4b8ee2becbbeeea578cc67"
+  },
+  {
+    "id": "line-105",
+    "path": "data/nepali/line-105.png",
+    "text": "आज विद्यालयमा मैले पानी पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 27,
+    "condition": "blurred",
+    "sha256": "952ea8847c89575e03acb8ac82f4c2495ea53b35ad5fdcaec0ddf965e1d35f09"
+  },
+  {
+    "id": "line-106",
+    "path": "data/nepali/line-106.png",
+    "text": "बिहान बगैँचामा मैले गीत सुनेँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "low contrast",
+    "sha256": "965fb8b0a0d1fe1b35d608d05489ba2bcaa30e80643d9b47736015a89cc5319f"
+  },
+  {
+    "id": "line-107",
+    "path": "data/nepali/line-107.png",
+    "text": "दिउँसो बजारमा मैले पानी पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "clean",
+    "sha256": "8ec3a1979b930e6a37e13d974c5b7c9ab17d0e43a7022b36a390b19771cb0ff9"
+  },
+  {
+    "id": "line-108",
+    "path": "data/nepali/line-108.png",
+    "text": "दिउँसो सहरमा मैले चिया पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 38,
+    "condition": "rotated",
+    "sha256": "47f8e1268264dc4c856b4a7408738015d30f0ccf7a9fd2bb3944842eaaa30f95"
+  },
+  {
+    "id": "line-109",
+    "path": "data/nepali/line-109.png",
+    "text": "साँझ घरमा मैले खाना खाएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 38,
+    "condition": "clean",
+    "sha256": "6095d6e7a46034ca48c3716a3814bb15fa6fe3fba0d9733a9d654b866f392a00"
+  },
+  {
+    "id": "line-110",
+    "path": "data/nepali/line-110.png",
+    "text": "दिउँसो विद्यालयमा मैले गीत सुनेँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 38,
+    "condition": "blurred",
+    "sha256": "64db8d19cbec65efe1664a61b518558da7f6a952cbc1669c31a478933dd30b6d"
+  },
+  {
+    "id": "line-111",
+    "path": "data/nepali/line-111.png",
+    "text": "हिजो पसलमा मैले खाना खाएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 18,
+    "condition": "low contrast",
+    "sha256": "c6f505ba435d7e16e8130b9a864f63d3c3a1968e42e042de515b120866d853de"
+  },
+  {
+    "id": "line-112",
+    "path": "data/nepali/line-112.png",
+    "text": "दिउँसो घरमा मैले पानी पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 18,
+    "condition": "clean",
+    "sha256": "74392f1abc1311e5d4dc6fb523844e5fd5ea6c2702b64acbd3e44344cb65bdeb"
+  },
+  {
+    "id": "line-113",
+    "path": "data/nepali/line-113.png",
+    "text": "हिजो बगैँचामा मैले गीत सुनेँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "rotated",
+    "sha256": "73362eb791136df5882f8c6e1031d521ff0ba292c7d487669bc57cd8fda35a10"
+  },
+  {
+    "id": "line-114",
+    "path": "data/nepali/line-114.png",
+    "text": "हिजो घरमा मैले खाना खाएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 38,
+    "condition": "blurred",
+    "sha256": "0d9dfdb36c18f64fe2d4a4d4024d98a3e6a5cd99336cff26ca47769ef682ecee"
+  },
+  {
+    "id": "line-115",
+    "path": "data/nepali/line-115.png",
+    "text": "दिउँसो भान्सामा मैले खाना खाएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "clean",
+    "sha256": "68b76fffe6453dfc315c3a534f6cd6ab5d996386a459a86d7ec5600929647e3a"
+  },
+  {
+    "id": "line-116",
+    "path": "data/nepali/line-116.png",
+    "text": "हिजो घरमा मैले चिया पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "blurred",
+    "sha256": "642503b7800012b86fc55669b26ece98b0542eef136e05498b942856d3c18eb4"
+  },
+  {
+    "id": "line-117",
+    "path": "data/nepali/line-117.png",
+    "text": "हिजो सहरमा मैले गीत सुनेँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "rotated",
+    "sha256": "548bbdf06871daba7b31b1d6fe007a381891d130f3702ef542a14d0fc0c78150"
+  },
+  {
+    "id": "line-118",
+    "path": "data/nepali/line-118.png",
+    "text": "आज कोठामा मैले खाना खाएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 38,
+    "condition": "rotated",
+    "sha256": "484207b2ae6806c3df162e0d6f832d3e2426092ad45b5589fb3537819ba698aa"
+  },
+  {
+    "id": "line-119",
+    "path": "data/nepali/line-119.png",
+    "text": "आज घरमा मैले गीत सुनेँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "low contrast",
+    "sha256": "3176a41101254f63f3c9c3c28a5814e098977c839d4d95ee6d534920b3025261"
+  },
+  {
+    "id": "line-120",
+    "path": "data/nepali/line-120.png",
+    "text": "हिजो बजारमा मैले गीत सुनेँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "clean",
+    "sha256": "c4f7ac04c3fd432c4b465c7950e6584f76d80504db77a5213369bbc02d299751"
+  },
+  {
+    "id": "line-121",
+    "path": "data/nepali/line-121.png",
+    "text": "साँझ विद्यालयमा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "clean",
+    "sha256": "d4f391f628bd530adebec32c414ba6bf205bfb651a482f8d1007e443c3f8df15"
+  },
+  {
+    "id": "line-122",
+    "path": "data/nepali/line-122.png",
+    "text": "बिहान गाउँमा मैले गीत सुनेँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 27,
+    "condition": "clean",
+    "sha256": "d3e250e7cafce40472c1dccf17410c380481bc15bc6d9ad628ded6cf6be09d05"
+  },
+  {
+    "id": "line-123",
+    "path": "data/nepali/line-123.png",
+    "text": "आज बजारमा मैले गीत सुनेँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 38,
+    "condition": "low contrast",
+    "sha256": "a7d92e7756a3ea9fb6d5578516f4cdc7d85781a38f83e245f73e02d4473374d9"
+  },
+  {
+    "id": "line-124",
+    "path": "data/nepali/line-124.png",
+    "text": "आज पसलमा मैले चिया पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "low contrast",
+    "sha256": "2846d2ea53b08aa6a3d120bee29f0b281d781c8b6f92ddbbfea79135567cb11c"
+  },
+  {
+    "id": "line-125",
+    "path": "data/nepali/line-125.png",
+    "text": "साँझ आँगनमा मैले गीत सुनेँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "low contrast",
+    "sha256": "428fe0d668465c022dd1ee9a78d2cb247b6d702f31f088cbe09ee40c1eb1802e"
+  },
+  {
+    "id": "line-126",
+    "path": "data/nepali/line-126.png",
+    "text": "दिउँसो पसलमा मैले गीत सुनेँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "low contrast",
+    "sha256": "78978466deec314543fb65169c0c1accf0fbf4091e9b0e569cd86012542ceca0"
+  },
+  {
+    "id": "line-127",
+    "path": "data/nepali/line-127.png",
+    "text": "आज भान्सामा मैले गीत सुनेँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "blurred",
+    "sha256": "0674f07664daedc19a71b78a5508685b2caa3e9c2a1a7795e2156ca942ba3498"
+  },
+  {
+    "id": "line-128",
+    "path": "data/nepali/line-128.png",
+    "text": "बिहान गाउँमा मैले खाना खाएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "clean",
+    "sha256": "f54d0819f65554de7f1d5061c6f91bc615592df6928a448380965b7c37db4fd4"
+  },
+  {
+    "id": "line-129",
+    "path": "data/nepali/line-129.png",
+    "text": "बिहान बगैँचामा मैले चिया पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "clean",
+    "sha256": "2748eea844ca2ac33de13fd768711bc107dc6241a9c5829d0fd6005865a5c12c"
+  },
+  {
+    "id": "line-130",
+    "path": "data/nepali/line-130.png",
+    "text": "आज बगैँचामा मैले गीत सुनेँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 27,
+    "condition": "low contrast",
+    "sha256": "b1ce8096236366e87b4da138a3de5b792eb80559d851e08dacbd0862a71c435d"
+  },
+  {
+    "id": "line-131",
+    "path": "data/nepali/line-131.png",
+    "text": "दिउँसो घरमा मैले गीत सुनेँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "low contrast",
+    "sha256": "76427034bec0ba3b6d001922adf636a899f4f8576175277f098ca3e36dc1f4c1"
+  },
+  {
+    "id": "line-132",
+    "path": "data/nepali/line-132.png",
+    "text": "साँझ बगैँचामा मैले खाना खाएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 27,
+    "condition": "blurred",
+    "sha256": "1a1fd0dabb2b4fea37fa88ec02528060d4c07d6c850866ee43214ea36d31fffb"
+  },
+  {
+    "id": "line-133",
+    "path": "data/nepali/line-133.png",
+    "text": "साँझ बगैँचामा मैले चिया पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "rotated",
+    "sha256": "241a12b3f38d04b729fe1ccb006124314afb4d268d2ca93c5e74f264d5cb8044"
+  },
+  {
+    "id": "line-134",
+    "path": "data/nepali/line-134.png",
+    "text": "साँझ गाउँमा मैले चिया पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 27,
+    "condition": "low contrast",
+    "sha256": "21757301fd37552302d51768d6252df250fb51fb0f5dfec334cd875c40a18e88"
+  },
+  {
+    "id": "line-135",
+    "path": "data/nepali/line-135.png",
+    "text": "हिजो कोठामा मैले गीत सुनेँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 38,
+    "condition": "clean",
+    "sha256": "284d2ac0447b64a8bbeb5c4e6d72e858de5cfc3b222601b173b45f9e783a6ba3"
+  },
+  {
+    "id": "line-136",
+    "path": "data/nepali/line-136.png",
+    "text": "साँझ गाउँमा मैले गीत सुनेँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "rotated",
+    "sha256": "73276facf7e847d012f209049318b1d7ffca0382f236fef00d5018b754fb82ec"
+  },
+  {
+    "id": "line-137",
+    "path": "data/nepali/line-137.png",
+    "text": "हिजो कोठामा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "low contrast",
+    "sha256": "ac1797da70116a9532ae106456efd7785d7c4214e361e57c02f87cda0871d5b6"
+  },
+  {
+    "id": "line-138",
+    "path": "data/nepali/line-138.png",
+    "text": "आज भान्सामा मैले चिया पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "blurred",
+    "sha256": "23e55e09d5b358397dc8b24f06c71c3a9727763514a70fb1c24b1fbc4dd765be"
+  },
+  {
+    "id": "line-139",
+    "path": "data/nepali/line-139.png",
+    "text": "बिहान घरमा मैले चिया पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 18,
+    "condition": "rotated",
+    "sha256": "cf02955ebe7e105dec0cb7be5e9fa44cb2cc35bfda95d4ac2fcba59358872201"
+  },
+  {
+    "id": "line-140",
+    "path": "data/nepali/line-140.png",
+    "text": "आज बजारमा मैले खाना खाएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 18,
+    "condition": "low contrast",
+    "sha256": "ed5ba473a06ba5f80dc62921cdbfdff2e887b225c97459434fe5aa23584cf73d"
+  },
+  {
+    "id": "line-141",
+    "path": "data/nepali/line-141.png",
+    "text": "बिहान भान्सामा मैले गीत सुनेँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 38,
+    "condition": "low contrast",
+    "sha256": "a0d011188137f3fa17d73dba657eded5ed2bad7f3cd4cf4202108cc1f47b89f0"
+  },
+  {
+    "id": "line-142",
+    "path": "data/nepali/line-142.png",
+    "text": "आज गाउँमा मैले खाना खाएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 38,
+    "condition": "low contrast",
+    "sha256": "b7f2516989e412d8a8cb1bf70196f1cc736a1b5e5efbc313bebafde1dba55ae4"
+  },
+  {
+    "id": "line-143",
+    "path": "data/nepali/line-143.png",
+    "text": "बिहान सहरमा मैले चिया पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 18,
+    "condition": "rotated",
+    "sha256": "299a3686c2ec812e9a2d1c9dec4e775b4f293f2f1d0b4431211f6e6961e472fc"
+  },
+  {
+    "id": "line-144",
+    "path": "data/nepali/line-144.png",
+    "text": "हिजो भान्सामा मैले गीत सुनेँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 38,
+    "condition": "blurred",
+    "sha256": "96e7f20426135d19966223add69cb44bd99980504ec6f2db76bceffbbe1dd8c7"
+  },
+  {
+    "id": "line-145",
+    "path": "data/nepali/line-145.png",
+    "text": "बिहान पसलमा मैले खाना खाएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "clean",
+    "sha256": "597d293e8efc02cbcbcd77eb47b9b376601786c2091c33b98a4dd2be43b50a71"
+  },
+  {
+    "id": "line-146",
+    "path": "data/nepali/line-146.png",
+    "text": "बिहान बजारमा मैले गीत सुनेँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "clean",
+    "sha256": "b44020065ca56a8fd1ac6cb7c514fe0844b8a642efa1dc8bebd3949c691a8e7e"
+  },
+  {
+    "id": "line-147",
+    "path": "data/nepali/line-147.png",
+    "text": "आज सहरमा मैले गीत सुनेँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "rotated",
+    "sha256": "d49fd509f2c653264ba773be8247954e47d65b492a715cb239ad991fed27424d"
+  },
+  {
+    "id": "line-148",
+    "path": "data/nepali/line-148.png",
+    "text": "हिजो गाउँमा मैले चिया पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "low contrast",
+    "sha256": "26d21a2762336e67a210eb7f5cdadcda4be2a8850e1995419bdad98a592f6c9c"
+  },
+  {
+    "id": "line-149",
+    "path": "data/nepali/line-149.png",
+    "text": "आज आँगनमा मैले खाना खाएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 18,
+    "condition": "blurred",
+    "sha256": "5ad1fe0d747319a11c2ecc2ed5c852ea29d51e886a946a33e2c578c8a0788ce8"
+  },
+  {
+    "id": "line-150",
+    "path": "data/nepali/line-150.png",
+    "text": "बिहान बजारमा मैले खाना खाएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 38,
+    "condition": "low contrast",
+    "sha256": "dd7025e704bed5cfccdfee82eece5214332ae3221e1f29b970c7286e55a38b2a"
+  },
+  {
+    "id": "line-151",
+    "path": "data/nepali/line-151.png",
+    "text": "साँझ बजारमा मैले खाना खाएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "low contrast",
+    "sha256": "7a4332c9d3aa098020816d677f3e5ed17f7d2e204035f7212fa9f09e6b08b978"
+  },
+  {
+    "id": "line-152",
+    "path": "data/nepali/line-152.png",
+    "text": "दिउँसो सहरमा मैले खाना खाएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "blurred",
+    "sha256": "82ee2bd1dcc8d5817e3e16606ca4543c48a74974d67263fdc6297c10c076e048"
+  },
+  {
+    "id": "line-153",
+    "path": "data/nepali/line-153.png",
+    "text": "हिजो कोठामा मैले चिया पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 18,
+    "condition": "clean",
+    "sha256": "1f85cc9795bb3722a1316ed075d9415363fad50b727040ee4bafa574181c0341"
+  },
+  {
+    "id": "line-154",
+    "path": "data/nepali/line-154.png",
+    "text": "बिहान सहरमा मैले गीत सुनेँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "blurred",
+    "sha256": "12f3d858ceed082864b195d176a9c1849c17d346f16d468df18a2746b39d2354"
+  },
+  {
+    "id": "line-155",
+    "path": "data/nepali/line-155.png",
+    "text": "आज सहरमा मैले खाना खाएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "blurred",
+    "sha256": "4cd67a73b5fbc4e947458bc22d79722c1b20f161c34478baa42d9038841723bc"
+  },
+  {
+    "id": "line-156",
+    "path": "data/nepali/line-156.png",
+    "text": "बिहान विद्यालयमा मैले खाना खाएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "low contrast",
+    "sha256": "e35610cfd059b74e2f52cb87002fb0fbb77448cbe433f1fbcead5acf90727fc5"
+  },
+  {
+    "id": "line-157",
+    "path": "data/nepali/line-157.png",
+    "text": "दिउँसो बगैँचामा मैले चिया पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "rotated",
+    "sha256": "9029fb711ea1d54ff827d9f54ff8196752648131416ff9aec63c077f93e0f52c"
+  },
+  {
+    "id": "line-158",
+    "path": "data/nepali/line-158.png",
+    "text": "साँझ कोठामा मैले पानी पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 27,
+    "condition": "blurred",
+    "sha256": "d507cc8ef770ee51e399e02afc2bf5fff8a67a9f5aa63b51b3acb550cd7aa703"
+  },
+  {
+    "id": "line-159",
+    "path": "data/nepali/line-159.png",
+    "text": "हिजो विद्यालयमा मैले चिया पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "blurred",
+    "sha256": "5ff10b3a729aa416ff088e6325c0c7f8f9d7369a12fbea1e0c636e93ee8db8cd"
+  },
+  {
+    "id": "line-160",
+    "path": "data/nepali/line-160.png",
+    "text": "बिहान बगैँचामा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "low contrast",
+    "sha256": "28cf1ced4fe80912e402950f62637676617ab5816b117abbecb4174fddac5d3f"
+  },
+  {
+    "id": "line-161",
+    "path": "data/nepali/line-161.png",
+    "text": "बिहान भान्सामा मैले पानी पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 38,
+    "condition": "low contrast",
+    "sha256": "0da7fff860e44e38630f86a3777f4d212ad99142642487dd2097de7325f5ac2f"
+  },
+  {
+    "id": "line-162",
+    "path": "data/nepali/line-162.png",
+    "text": "साँझ सहरमा मैले गीत सुनेँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 27,
+    "condition": "clean",
+    "sha256": "15fb8576916189e76cb885b24dc514bff5d715a4d5eec18cb1f0afd32c271efc"
+  },
+  {
+    "id": "line-163",
+    "path": "data/nepali/line-163.png",
+    "text": "दिउँसो गाउँमा मैले खाना खाएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 38,
+    "condition": "rotated",
+    "sha256": "c99bb40fab3db79dc5db75ba1419d3511a14f004f636a54f7797c5ae3fc1cbab"
+  },
+  {
+    "id": "line-164",
+    "path": "data/nepali/line-164.png",
+    "text": "साँझ आँगनमा मैले चिया पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "blurred",
+    "sha256": "f9c0a18cbc614ea8539fb3ec291c4fa572ac1e9859fa19fe68d059466a0914af"
+  },
+  {
+    "id": "line-165",
+    "path": "data/nepali/line-165.png",
+    "text": "बिहान घरमा मैले गीत सुनेँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "clean",
+    "sha256": "d77eaa2e9dab5343ff39a48a1153635fe9d9f7e44505fe8a1fa969783230e47e"
+  },
+  {
+    "id": "line-166",
+    "path": "data/nepali/line-166.png",
+    "text": "हिजो विद्यालयमा मैले खाना खाएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "rotated",
+    "sha256": "75df9d9845c4c834968b2ce29e538056383f8e885c46147d253dca5fb731aefe"
+  },
+  {
+    "id": "line-167",
+    "path": "data/nepali/line-167.png",
+    "text": "साँझ भान्सामा मैले गीत सुनेँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 38,
+    "condition": "rotated",
+    "sha256": "1b74d11ec3e1452863997e057aa03cd31864408fdac1058e5860c0715fbdf696"
+  },
+  {
+    "id": "line-168",
+    "path": "data/nepali/line-168.png",
+    "text": "आज आँगनमा मैले चिया पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 38,
+    "condition": "blurred",
+    "sha256": "d99ffd060d19fd455370ac8cc95803132d960b6c3a12653cb4b1ebe823faa4eb"
+  },
+  {
+    "id": "line-169",
+    "path": "data/nepali/line-169.png",
+    "text": "आज बगैँचामा मैले खाना खाएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 18,
+    "condition": "low contrast",
+    "sha256": "c33fddc2aca2b2a6c60cc0e054a95197d77409bb8e2d919142bddc825a5b61f7"
+  },
+  {
+    "id": "line-170",
+    "path": "data/nepali/line-170.png",
+    "text": "बिहान पसलमा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "blurred",
+    "sha256": "e2aef694d9c14e19581a1ad72775fc7ccdb05012694eece4c2f328d05d045f20"
+  },
+  {
+    "id": "line-171",
+    "path": "data/nepali/line-171.png",
+    "text": "बिहान आँगनमा मैले गीत सुनेँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 38,
+    "condition": "clean",
+    "sha256": "1e3f8e07c1b25aa5410a99f51ce4ec70a69a2cf5758aafb04cfb75295039dab5"
+  },
+  {
+    "id": "line-172",
+    "path": "data/nepali/line-172.png",
+    "text": "आज बगैँचामा मैले चिया पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "clean",
+    "sha256": "a995643b8331f43fa71b6570461b63ee4c47fe4879e8666bf19c3141dee47279"
+  },
+  {
+    "id": "line-173",
+    "path": "data/nepali/line-173.png",
+    "text": "हिजो घरमा मैले गीत सुनेँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "rotated",
+    "sha256": "3e84ea15479933ca8e3b6fdb514e3b1025d35523b280317401c4a715e632b426"
+  },
+  {
+    "id": "line-174",
+    "path": "data/nepali/line-174.png",
+    "text": "हिजो पसलमा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "clean",
+    "sha256": "6fec4bc0caa04d88ab1b941a0bb7272653733ac7f9194cd5001a8a14d06de849"
+  },
+  {
+    "id": "line-175",
+    "path": "data/nepali/line-175.png",
+    "text": "आज पसलमा मैले पानी पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 18,
+    "condition": "blurred",
+    "sha256": "b675904061d78ae7cd077a00ee971f5c4571f405cb75a6fe047f4b333d4e3037"
+  },
+  {
+    "id": "line-176",
+    "path": "data/nepali/line-176.png",
+    "text": "हिजो बजारमा मैले चिया पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "blurred",
+    "sha256": "264614c539edfd2dcd1eeb55d4eb314ce0f99d55bea21dda64e49cb4ffeaecc9"
+  },
+  {
+    "id": "line-177",
+    "path": "data/nepali/line-177.png",
+    "text": "दिउँसो भान्सामा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "clean",
+    "sha256": "64c75d1ae1652361299c5bea4ec0242ddf316335206363e1ec35f761b70bf31f"
+  },
+  {
+    "id": "line-178",
+    "path": "data/nepali/line-178.png",
+    "text": "हिजो बगैँचामा मैले पानी पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "clean",
+    "sha256": "1e059bd238cd59cf5f31d08103a703fa378c6fb0fb5182985841c7c202c2f28f"
+  },
+  {
+    "id": "line-179",
+    "path": "data/nepali/line-179.png",
+    "text": "साँझ घरमा मैले गीत सुनेँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "blurred",
+    "sha256": "999069758fca003f61920c38f95955869f43471500813b1b7827fcde29c31d34"
+  },
+  {
+    "id": "line-180",
+    "path": "data/nepali/line-180.png",
+    "text": "साँझ पसलमा मैले चिया पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "rotated",
+    "sha256": "ba8a38529e53059f036a38a12a92ea9d5ecd4f0667c625dda0983aff23eb373b"
+  },
+  {
+    "id": "line-181",
+    "path": "data/nepali/line-181.png",
+    "text": "साँझ बगैँचामा मैले गीत सुनेँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 38,
+    "condition": "low contrast",
+    "sha256": "a6e1d09f41fd7f003634d3139d1af64898e51b097b6e9061bd0da35a33969947"
+  },
+  {
+    "id": "line-182",
+    "path": "data/nepali/line-182.png",
+    "text": "हिजो पसलमा मैले चिया पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "blurred",
+    "sha256": "ba4df9a7810f17a32e46bcd29bfce4d3b73f375340ffd09072e19297623e0ce1"
+  },
+  {
+    "id": "line-183",
+    "path": "data/nepali/line-183.png",
+    "text": "बिहान गाउँमा मैले चिया पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 27,
+    "condition": "blurred",
+    "sha256": "5c5043a04fac7b59130fbe5e56e60f5b20944f9c31feaf98b82313bc2eda149f"
+  },
+  {
+    "id": "line-184",
+    "path": "data/nepali/line-184.png",
+    "text": "बिहान कोठामा मैले खाना खाएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "rotated",
+    "sha256": "e65f8fbacd6a06223b2c2e58ed9641908f858b74595a9130b07b5b51e3aa0cff"
+  },
+  {
+    "id": "line-185",
+    "path": "data/nepali/line-185.png",
+    "text": "बिहान पसलमा मैले गीत सुनेँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "clean",
+    "sha256": "0fdd84cffded29c9a4f57bc9d1f1e16093697449be71776f54928fbf77e8c274"
+  },
+  {
+    "id": "line-186",
+    "path": "data/nepali/line-186.png",
+    "text": "दिउँसो विद्यालयमा मैले चिया पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "low contrast",
+    "sha256": "dde635c42d818fa749160afbc67c27bbd3d2363c589a6935d25a66660a9f2400"
+  },
+  {
+    "id": "line-187",
+    "path": "data/nepali/line-187.png",
+    "text": "आज घरमा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "clean",
+    "sha256": "310f1301f7abfaa4c42c62ad28a34a9313ddbb7903d84058b18d80c5a56b6a32"
+  },
+  {
+    "id": "line-188",
+    "path": "data/nepali/line-188.png",
+    "text": "दिउँसो बगैँचामा मैले खाना खाएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 38,
+    "condition": "clean",
+    "sha256": "fa46bd2ae7cde5dc76488050f6fe4d20e60234fa4e0962ab849fc43bc2aa2995"
+  },
+  {
+    "id": "line-189",
+    "path": "data/nepali/line-189.png",
+    "text": "साँझ घरमा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "blurred",
+    "sha256": "f0401297b198079783c82db8025cf1d8a050304af1dca54ea34e6c5424596dd5"
+  },
+  {
+    "id": "line-190",
+    "path": "data/nepali/line-190.png",
+    "text": "दिउँसो गाउँमा मैले चिया पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 27,
+    "condition": "clean",
+    "sha256": "281537b22f15a2f5d765290cc78a1b3ba9977aa7eb1c61e41a5746135906df53"
+  },
+  {
+    "id": "line-191",
+    "path": "data/nepali/line-191.png",
+    "text": "साँझ सहरमा मैले खाना खाएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "rotated",
+    "sha256": "b22e8cb86e3828a61a0110671a911a4631ba97d956db82207f0d997360ae6fdc"
+  },
+  {
+    "id": "line-192",
+    "path": "data/nepali/line-192.png",
+    "text": "साँझ बजारमा मैले पानी पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 38,
+    "condition": "rotated",
+    "sha256": "a1034cf6e30641206ec2f73d56180f30606ea6779292261739c5c531da517a66"
+  },
+  {
+    "id": "line-193",
+    "path": "data/nepali/line-193.png",
+    "text": "बिहान विद्यालयमा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "low contrast",
+    "sha256": "5b7fa189006d453b8e56150b5188ca57da5d517099fc5b3a88d9a2830d4501bd"
+  },
+  {
+    "id": "line-194",
+    "path": "data/nepali/line-194.png",
+    "text": "आज बजारमा मैले चिया पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "blurred",
+    "sha256": "b40a344b64e296b884f800e726b1899cca563dff3c1faa0b40c95db76ee56a5f"
+  },
+  {
+    "id": "line-195",
+    "path": "data/nepali/line-195.png",
+    "text": "साँझ बजारमा मैले चिया पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 38,
+    "condition": "rotated",
+    "sha256": "0ccfd72619e5e555a0485fc8a641b5f2ca64423540a60b96d48a4c238fd75fb3"
+  },
+  {
+    "id": "line-196",
+    "path": "data/nepali/line-196.png",
+    "text": "साँझ पसलमा मैले पानी पिएँ।",
+    "font": "NotoSansDevanagari-Regular",
+    "size": 18,
+    "condition": "blurred",
+    "sha256": "e338924b8caff63efbe817820664b94c0d41c8cc48656dcba8710eb470176317"
+  },
+  {
+    "id": "line-197",
+    "path": "data/nepali/line-197.png",
+    "text": "दिउँसो पसलमा मैले खाना खाएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "blurred",
+    "sha256": "1f26b22caef43b8463c00f7dfe9365163abbedea590b94e2f6cebd4cfe95a477"
+  },
+  {
+    "id": "line-198",
+    "path": "data/nepali/line-198.png",
+    "text": "हिजो आँगनमा मैले चिया पिएँ।",
+    "font": "TiroDevanagariMarathi-Regular",
+    "size": 18,
+    "condition": "clean",
+    "sha256": "50d5550b72596f6892af7b5bc3d3f3c7685a4ca03dda981c4c3193d8049241c3"
+  },
+  {
+    "id": "line-199",
+    "path": "data/nepali/line-199.png",
+    "text": "साँझ आँगनमा मैले पानी पिएँ।",
+    "font": "NotoSerifDevanagari-Regular",
+    "size": 18,
+    "condition": "rotated",
+    "sha256": "23ce7b60ef302a10b229a8491e70cfdd39a4d1832db0043745bc808eda896907"
+  }
+]

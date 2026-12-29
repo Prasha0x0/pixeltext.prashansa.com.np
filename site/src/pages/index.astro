@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Film from '../components/Film.astro';
+import MenuPlate from '../components/MenuPlate.astro';
+import Calibration from '../components/Calibration.astro';
+import Evidence from '../components/Evidence.astro';
+import requests from '../data/requests.json';
+import protocol from '../data/protocol.json';
+import summary from '../data/summary.json';
+const pure=summary.find(r=>r.model==='best_int' && r.lang==='nep' && !r.enlarge && !r.enhance)!;
+const both=summary.find(r=>r.lang==='nep+eng')!;
+const pct=(fraction:number)=>(fraction*100).toFixed(1)+'%';
+---
+<Base><Film/><article id="story" class="workbench">
+<section class="spread"><div class="intro"><h2>What the machine sees</h2><p>I drew a menu in English and Nepali. Optical character recognition (OCR) turns marks in a picture into text you can select. The reader looks at shades of grey, finds lines, then returns words and their positions.</p></div>
+<MenuPlate/>
+<div class="process-strip">
+{[['grey','Grey values','A crop of the menu without colour.'],['lines','A line of ink','In this illustration I darken the ink and mark rows that contain it.'],['words','Word boxes','The outlines come from the actual reading.']].map(([id,title,caption])=><figure><img loading="lazy" src={'/plates/'+id+'.png'} alt={title+' in the Milk tea line'} width="180" height="60"/><figcaption><strong>{title}</strong> {caption}</figcaption></figure>)}
+</div></section>
+<section class="split spread"><div><h2>How sure is sure?</h2><p>The reader gives each word a confidence score. I checked those scores against the reference text. The diagonal is where the fraction correct would equal the reported confidence.</p></div><Calibration/></section>
+<section class="spread"><div class="intro"><h2>A photo and a printed line</h2><p>I tested {protocol.corpora.english.pictures} English word crops from photographs and {protocol.corpora.nepali.pictures} synthetic Nepali lines. The photos were harder for both readers. This comparison cannot tell us which language is harder to read.</p><p>Character error rate (CER) counts edits per reference character. Word error rate (WER) counts them per reference word. Lower is better.</p></div><Evidence/></section>
+<section class="split spread"><div><h2>What helps?</h2><p>Enlarging the English crops helped more whole words match. Applying both filters to the synthetic Nepali lines increased errors. I leave both switches off so you can try the same picture again.</p><p>On pure synthetic Nepali, adding English raised mean word error from {pct(pure.wer.mean)} to {pct(both.wer.mean)}. Choose both when both scripts are present.</p><a href="/paper/#errors">Inspect the wrong readings</a></div><Evidence settings/></section>
+<section class="spread split"><div><h2>Your picture stays here</h2><p>I measured the requests after opening the lab and starting a first English reading with the lift effect off. The browser fetched software and a language file from this site. It decoded the picture and returned the text locally.</p></div>
+<div class="table-wrap"><table><caption>{requests.scenario}</caption><thead><tr><th>Method</th><th>File</th><th>Bytes</th></tr></thead><tbody>{requests.requests.map(r=><tr><td>{r.method}</td><td><code>{r.path.split('/').pop()}</code></td><td>{r.bytes.toLocaleString('en-US')}</td></tr>)}</tbody></table></div></section>
+<section class="spread open-reader"><h2>Bring a picture to the table.</h2><p>Try the bilingual menu, paste an image or use the camera on your phone.</p><a href="/lab/">Open the reader →</a></section>
+</article></Base>

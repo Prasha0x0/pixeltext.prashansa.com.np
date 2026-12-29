@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import panel from '../lab/panel.html?raw';
+import '../lab/lab.css';
+---
+<Base title="Picture reader" preloadFonts><article class="workbench lab-sheet"><div id="lab" set:html={panel}/></article></Base>
+<script>import '../lab/main';</script>

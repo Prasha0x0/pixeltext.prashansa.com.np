@@ -1,0 +1,58 @@
+{
+  "corpora": {
+    "english": {
+      "label": "English photo word crops",
+      "synthetic": false,
+      "psm": "8",
+      "selection": "One labelled word from a fixed English vocabulary per CC BY photo.",
+      "pictures": 60
+    },
+    "nepali": {
+      "label": "Synthetic Nepali lines",
+      "synthetic": true,
+      "psm": "7",
+      "selection": "Original templates with three fonts, three sizes and four rendering conditions.",
+      "pictures": 200
+    }
+  },
+  "models": {
+    "best_int": {
+      "eng": {
+        "uncompressed_bytes": 5199098,
+        "sha256": "5dc5d8d640a212c9d6184921ba103b186f50e0fed9ee716c53e6b312b400d747"
+      },
+      "nep": {
+        "uncompressed_bytes": 2189487,
+        "sha256": "27fa989ea5f0226f547233d95ab66a75e27bd6a8150dd3ee382c63ef22b0e73d"
+      }
+    },
+    "fast": {
+      "eng": {
+        "uncompressed_bytes": 4113088,
+        "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+      },
+      "nep": {
+        "uncompressed_bytes": 1002911,
+        "sha256": "280ba9450b4f21afbf5985e0de87857b75a972577c50ef0603c141ddde4f1cb8"
+      }
+    }
+  },
+  "tesseract_js": "7.0.0",
+  "tesseract_core": "7.0.0",
+  "easyocr": "1.7.2",
+  "bootstrap": {
+    "seed": 610,
+    "resamples": 2000,
+    "unit": "picture",
+    "interval": "95% percentile"
+  },
+  "normalization": "Use NFC, collapse whitespace and preserve case. Replace danda and double danda with spaces for Nepali.",
+  "demo": {
+    "path": "data/demo/menu.png",
+    "reference": "data/demo/menu.txt",
+    "reading": "results/menu.json",
+    "box_coordinates": "Original image pixels, left top right bottom",
+    "psm": "6",
+    "excluded_from_benchmark": true
+  }
+}

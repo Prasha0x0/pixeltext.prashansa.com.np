@@ -1,0 +1,10 @@
+{
+  "tesseract": {
+    "readings": 1500,
+    "sha256": "adda7f6b4d053b2de3f34efa023f2850afff64201c7b18dbe92ef75d3eaea9df"
+  },
+  "easyocr": {
+    "readings": 260,
+    "sha256": "42765d383f916b5e1f92ec7e8afc3feb65982cb235454cb57273ab3acfcee7ef"
+  }
+}

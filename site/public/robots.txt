@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pixeltext.prashansa.com.np/sitemap.xml

@@ -1,0 +1,23 @@
+{
+  "renderer": "Chromium SwiftShader",
+  "quality": "low",
+  "viewport": [
+    960,
+    540
+  ],
+  "render_buffer": [
+    480,
+    270
+  ],
+  "method": "Drawing-thread wall time for seek and synchronous one-pixel readback across the full film, after warming all chapters.",
+  "setup_ms": 487.5,
+  "warmup_max_ms": 269.59999999962747,
+  "warmup_slowest_second": 0,
+  "samples": 64,
+  "median_ms": 11.600000000558794,
+  "p95_ms": 22.199999999254942,
+  "max_ms": 27.40000000037253,
+  "slowest_second": 20.671875,
+  "slowest_submit_ms": 1.1000000014901161,
+  "review_frame_repeat": "identical"
+}

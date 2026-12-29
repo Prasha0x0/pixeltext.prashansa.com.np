@@ -1,0 +1,26 @@
+name: Static site and picture reader
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: ./.github/actions/install
+      - run: npm run verify
+      - run: node tests/browser.mjs
+      - run: node tests/film-browser.mjs
+      - run: |
+          for route in / /lab/ /paper/ /about/ /404; do
+            for preset in mobile desktop; do
+              npm run audit -- --route="$route" --preset="$preset"
+              if [ "$route" != /404 ]; then
+                npm run audit -- --route="$route" --preset="$preset" --only=lighthouse
+              fi
+            done
+          done

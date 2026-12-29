@@ -1,0 +1,224 @@
+{
+  "text": "चिया घर\nTHE TEA ROOM\nदूध चिया\n\nMilk tea\n\nअदुवा चिया\nGinger tea\n\nकालो चिया\n\nBlack tea\n\nqT gE laichi chai",
+  "confidence": 84,
+  "words": [
+    {
+      "text": "चिया",
+      "confidence": 96,
+      "box": [
+        78,
+        38,
+        204,
+        99
+      ]
+    },
+    {
+      "text": "घर",
+      "confidence": 92,
+      "box": [
+        218,
+        56,
+        291,
+        99
+      ]
+    },
+    {
+      "text": "THE",
+      "confidence": 96,
+      "box": [
+        81,
+        153,
+        161,
+        180
+      ]
+    },
+    {
+      "text": "TEA",
+      "confidence": 96,
+      "box": [
+        171,
+        153,
+        247,
+        180
+      ]
+    },
+    {
+      "text": "ROOM",
+      "confidence": 96,
+      "box": [
+        255,
+        153,
+        376,
+        181
+      ]
+    },
+    {
+      "text": "दूध",
+      "confidence": 90,
+      "box": [
+        79,
+        261,
+        135,
+        303
+      ]
+    },
+    {
+      "text": "चिया",
+      "confidence": 96,
+      "box": [
+        145,
+        250,
+        229,
+        291
+      ]
+    },
+    {
+      "text": "Milk",
+      "confidence": 96,
+      "box": [
+        81,
+        361,
+        160,
+        390
+      ]
+    },
+    {
+      "text": "tea",
+      "confidence": 96,
+      "box": [
+        170,
+        367,
+        219,
+        390
+      ]
+    },
+    {
+      "text": "अदुवा",
+      "confidence": 93,
+      "box": [
+        82,
+        472,
+        181,
+        512
+      ]
+    },
+    {
+      "text": "चिया",
+      "confidence": 96,
+      "box": [
+        191,
+        460,
+        275,
+        501
+      ]
+    },
+    {
+      "text": "Ginger",
+      "confidence": 95,
+      "box": [
+        82,
+        571,
+        200,
+        609
+      ]
+    },
+    {
+      "text": "tea",
+      "confidence": 96,
+      "box": [
+        208,
+        577,
+        258,
+        600
+      ]
+    },
+    {
+      "text": "कालो",
+      "confidence": 96,
+      "box": [
+        79,
+        668,
+        171,
+        711
+      ]
+    },
+    {
+      "text": "चिया",
+      "confidence": 96,
+      "box": [
+        181,
+        670,
+        265,
+        711
+      ]
+    },
+    {
+      "text": "Black",
+      "confidence": 96,
+      "box": [
+        81,
+        781,
+        173,
+        810
+      ]
+    },
+    {
+      "text": "tea",
+      "confidence": 96,
+      "box": [
+        182,
+        787,
+        231,
+        810
+      ]
+    },
+    {
+      "text": "qT",
+      "confidence": 14,
+      "box": [
+        82,
+        889,
+        148,
+        909
+      ]
+    },
+    {
+      "text": "gE",
+      "confidence": 32,
+      "box": [
+        178,
+        889,
+        221,
+        909
+      ]
+    },
+    {
+      "text": "laichi",
+      "confidence": 39,
+      "box": [
+        248,
+        887,
+        310,
+        903
+      ]
+    },
+    {
+      "text": "chai",
+      "confidence": 81,
+      "box": [
+        318,
+        887,
+        358,
+        903
+      ]
+    }
+  ],
+  "width": 760,
+  "height": 960,
+  "settings": {
+    "lang": "nep+eng",
+    "enhance": false,
+    "enlarge": false,
+    "psm": "6"
+  }
+}

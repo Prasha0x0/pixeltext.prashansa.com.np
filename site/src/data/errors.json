@@ -1,0 +1,72 @@
+[
+  {
+    "id": "000adfe5b817011c",
+    "path": "data/english/000adfe5b817011c.png",
+    "reference": "Coffee",
+    "recognized": "(oft",
+    "cer": 0.666667
+  },
+  {
+    "id": "0024fa464b466993",
+    "path": "data/english/0024fa464b466993.png",
+    "reference": "the",
+    "recognized": "A",
+    "cer": 1.0
+  },
+  {
+    "id": "0040aa9c1660068e",
+    "path": "data/english/0040aa9c1660068e.png",
+    "reference": "Services",
+    "recognized": "| Services",
+    "cer": 0.25
+  },
+  {
+    "id": "004636433aa3ef48",
+    "path": "data/english/004636433aa3ef48.png",
+    "reference": "The",
+    "recognized": "Te",
+    "cer": 0.333333
+  },
+  {
+    "id": "004cada0dea66c27",
+    "path": "data/english/004cada0dea66c27.png",
+    "reference": "WHITE",
+    "recognized": "WRITE",
+    "cer": 0.2
+  },
+  {
+    "id": "line-003",
+    "path": "data/nepali/line-003.png",
+    "reference": "दिउँसो गाउँमा मैले गीत सुनेँ।",
+    "recognized": "दिउँसो गाउँमा मैले गीत सुनँ।",
+    "cer": 0.035714
+  },
+  {
+    "id": "line-047",
+    "path": "data/nepali/line-047.png",
+    "reference": "हिजो गाउँमा मैले गीत सुनेँ।",
+    "recognized": "हिजो गाउँमा मैले गीत सुने।",
+    "cer": 0.038462
+  },
+  {
+    "id": "line-055",
+    "path": "data/nepali/line-055.png",
+    "reference": "हिजो बगैँचामा मैले चिया पिएँ।",
+    "recognized": "हिजो बनैँचामा मैले थिया पिएँ ।",
+    "cer": 0.071429
+  },
+  {
+    "id": "line-059",
+    "path": "data/nepali/line-059.png",
+    "reference": "साँझ भान्सामा मैले खाना खाएँ।",
+    "recognized": "साँझ भान्सामा पैले स्वाना स्वारी ।",
+    "cer": 0.321429
+  },
+  {
+    "id": "line-099",
+    "path": "data/nepali/line-099.png",
+    "reference": "दिउँसो कोठामा मैले गीत सुनेँ।",
+    "recognized": "दिउँसो कोठामा मैलै गीत सुनेँ।",
+    "cer": 0.035714
+  }
+]

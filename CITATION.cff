@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite PixelText when using this software."
+title: PixelText
+authors:
+  - family-names: Tuladhar
+    given-names: Prashansa
+license: MIT
+version: 0.1.0
+repository-code: "https://github.com/Prasha0x0/pixeltext.prashansa.com.np"

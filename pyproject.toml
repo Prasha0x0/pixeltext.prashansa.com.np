@@ -1,0 +1,19 @@
+[project]
+name = "pixeltext"
+version = "0.1.0"
+description = "Measure private, browser-based optical character recognition."
+requires-python = ">=3.11,<3.14"
+dependencies = ["pillow>=11", "rapidfuzz>=3.10"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+benchmark = ["easyocr==1.7.2", "torch==2.8.0", "torchvision==0.23.0"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
