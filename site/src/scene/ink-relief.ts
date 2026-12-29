@@ -200,11 +200,12 @@ export function createInkRelief(data: SceneData) {
   noteMesh.frustumCulled=false;
   world.add(noteMesh);
   let viewportW=1,viewportH=1,focusY=.61;
+  let captionAbove=false;
   const target=new T.Vector3(),direction=new T.Vector3();
 
   function seek(seconds:number) {
     const f=frameAt(seconds);
-    const aspect=viewportW/viewportH,phone=aspect<.85;
+    const aspect=viewportW/viewportH,phone=captionAbove || aspect<.85;
     const scan=T.MathUtils.lerp(anchor.y,errorY+18,f.sweep);
     material.uniforms.anchor.value.set(T.MathUtils.lerp(anchor.x,errorX,f.sweep),scan);
     // Carry the finished proof off the right edge as the camera returns.
@@ -257,6 +258,8 @@ export function createInkRelief(data: SceneData) {
   camera.far=10000;
   return {world,camera,seek,resize(w:number,h:number,framing?:{top:number;bottom:number}){
       viewportW=w;viewportH=h;
+      // A phone’s caption has its own row, even when the remaining canvas is wide.
+      captionAbove=framing !== undefined && framing.top <= 0;
       focusY=framing?T.MathUtils.clamp((framing.top+framing.bottom)/(2*h),.50,.68):.61;
     },
     setTheme(dark:boolean){material.uniforms.daylight.value=dark?0:1;},

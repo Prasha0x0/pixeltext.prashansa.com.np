@@ -8,7 +8,7 @@ The synthetic Nepali sentences are original combinations of times, places and ev
 
 The fictional tea menu and its reference text are original. The original material and scripts use the repository MIT licence. Noto Sans Devanagari, Noto Serif Devanagari and Tiro Devanagari Marathi use the SIL Open Font License. The font notices are in fonts/. Data prepared on 2026-12-29.
 
-The full photo in demo/photo.jpg is “Red Corner I” by Eden, Janine and Jim. It has been re-encoded as JPEG. The first row of the English manifest identifies its word crop. The text at the foot of the tea menu has deliberate mild blur. I chose this sample to make a real recognition mistake visible. Its score is excluded from the benchmark.
+The full photo in demo/photo.jpg is “Red Corner I” by Eden, Janine and Jim. It has been re-encoded as JPEG. The first row of the English manifest identifies its word crop. The mild blur at the foot of the tea menu makes a real recognition mistake visible. Its score is excluded from the benchmark.
 
 [Original photo](https://www.flickr.com/photos/edenpictures/7596497030) · [Photo licence](https://creativecommons.org/licenses/by/2.0/) · [Noto fonts](https://github.com/notofonts/noto-fonts) · [Tiro font](https://github.com/google/fonts/tree/main/ofl/tirodevanagarimarathi)
 

@@ -29,6 +29,8 @@ try {
   await opened.setFiles([]);
   assert.equal(await page.locator("#camera").getAttribute("capture"),"environment");
   assert.equal(await result.isVisible(),false);
+  assert.equal(await page.locator("#enhance").isChecked(),false);
+  assert.equal(await page.locator("#enlarge").isChecked(),false);
   assert.equal(hits.some(h=>h.path.includes("traineddata")),false);
   await page.waitForFunction(()=>document.getElementById("pack").textContent.includes("MiB"));
   assert.deepEqual(await page.evaluate(()=>fetch("/ocr/models.json").then(r=>r.json())),
@@ -190,6 +192,18 @@ try {
   await page.locator(".brand").click();
   await page.waitForURL(origin+"/");
   console.log("Read all samples, a full photo, a photo crop and a synthetic Nepali line at 320px under CSP. Local GETs:", hits.length);
+  assert.match(await page.locator("#story").innerText(),
+    /Both baseline readers had higher mean character and word error rates on these English crops/);
+  assert.match(await page.locator("#story").innerText(),
+    /Both filters are off by default\. You can change either switch and read the same picture again\./);
+  await page.goto(origin+"/paper/");
+  const paper = await page.locator(".paper").innerText();
+  assert.match(paper,/clean lines, blurred lines, rotated lines and lines with low contrast/);
+  assert.match(paper,/The best_int baseline uses the same Tesseract language files as the browser lab\. The Fast comparison uses different language files\./);
+  const offsets = /Circles sit just left of each confidence range midpoint and squares just right\./;
+  assert.match(await page.locator("#chartDesc").textContent(),offsets);
+  assert.match(await readFile("../figures/calibration.svg","utf8"),offsets);
+  console.log("Checked the reviewed story, paper and calibration copy.");
 } finally {
   await browser.close(); await new Promise(resolve=>server.close(resolve));
 }

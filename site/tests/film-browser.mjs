@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {checkPhoneFilm} from './phone-film.mjs';
 import {chromium} from 'playwright';
 import {withBrowser} from '../scripts/preview.mjs';
 
@@ -40,8 +41,11 @@ await withBrowser(async(origin,browser)=>{
   assert.ok(changed,'The scan must draw a new picture when paused and scrubbed');
   assert.deepEqual(errors,[]);
   await page.close();
+  await checkPhoneFilm(origin, browser, 'scene');
   const basic=await chromium.launch({args:['--disable-gpu','--disable-software-rasterizer','--disable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   try {
+    await checkPhoneFilm(origin, basic, 'stills');
+    await checkPhoneFilm(origin, basic, 'poster');
     for(const javaScriptEnabled of [true,false]){
       const phone=await basic.newPage({javaScriptEnabled,viewport:{width:320,height:695},reducedMotion:'reduce'});
       await phone.goto(origin);

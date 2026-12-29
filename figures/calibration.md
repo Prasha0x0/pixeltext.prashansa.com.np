@@ -2,7 +2,7 @@
 
 ![Confidence against observed word accuracy](calibration.svg)
 
-The chart uses Tesseract word predictions with one language selected and both optional filters off.
+The chart uses Tesseract word predictions with one language selected and both optional filters off. Circles sit just left of each confidence range midpoint and squares just right.
 
 Each cell counts exact matches among the predicted words in that confidence bin. The upper edge belongs to the next bin, except for the final bin, which includes 100.
 

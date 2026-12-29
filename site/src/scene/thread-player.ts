@@ -43,8 +43,8 @@ export async function startDrawingThread(canvas:HTMLCanvasElement,art:HTMLElemen
       frame.width=width;frame.height=height;
       const film=art.closest('#film')!;
       const y=art.getBoundingClientRect().top;
-      frame.top=film.querySelector('.film-copy')!.getBoundingClientRect().bottom-y+8;
-      frame.bottom=film.querySelector('.transport')!.getBoundingClientRect().top-y-8;
+      frame.top=film.querySelector('.film-copy')!.getBoundingClientRect().bottom-y;
+      frame.bottom=film.querySelector('.transport')!.getBoundingClientRect().top-y;
     },
     setTheme(dark:boolean){frame.dark=dark;},
     setQuality(q:{pixelRatio:number;detail:number}){

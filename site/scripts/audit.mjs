@@ -135,14 +135,19 @@ if (parts.includes('lighthouse')) {
                 const geometry = await page.evaluate(() => {
                   const bounds = (selector) =>
                     document.querySelector(selector).getBoundingClientRect();
-                  const screen = bounds('.film-art'),
+                  const screen = bounds('.film-screen'),
+                    art = bounds('.film-art'),
                     copy = bounds('.film-copy'),
                     controls = bounds('.transport');
                   return {
                     fills:
                       screen.width === innerWidth &&
                       screen.height === innerHeight &&
-                      screen.left === 0,
+                      screen.left === 0 &&
+                      art.width === screen.width &&
+                      (matchMedia('(max-width: 650px) and (orientation: portrait)').matches
+                        ? art.top >= copy.bottom && art.bottom <= controls.top && art.height > 0
+                        : art.height === screen.height),
                     fits: copy.top >= bounds('.mast').bottom - 1 && copy.bottom <= controls.top + 1,
                     targets: [
                       ...document.querySelectorAll('#still-toggle, .transport :is(button,input,a,summary)'),

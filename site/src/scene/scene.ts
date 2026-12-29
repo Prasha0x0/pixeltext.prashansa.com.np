@@ -33,7 +33,7 @@ export function createScene(canvas:HTMLCanvasElement|OffscreenCanvas,data:SceneD
   }
   function resize(w:number,h:number) {
     let framing=data.framing;
-    if(!framing && 'closest' in canvas && w<h){
+    if(!framing && 'closest' in canvas){
       const film=canvas.closest('#film');
       if(film){
         const y=canvas.getBoundingClientRect().top;

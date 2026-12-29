@@ -253,26 +253,27 @@ body:has(#film) footer {
   }
 }
 @media (max-width: 650px) and (orientation: portrait) {
-  #film {
-    --film-free-x: 0.52;
-    --film-free-y: 0.34;
-    --film-free-width: 0.98;
+  .film-screen {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    background: var(--shade);
   }
   .film-screen::before {
-    background: linear-gradient(
-      to bottom,
-      var(--shade),
-      transparent 18%,
-      transparent 38%,
-      color-mix(in srgb, var(--shade) 84%, transparent) 57%,
-      var(--shade) 88%
-    );
+    content: none;
   }
   .film-copy {
-    align-self: end;
+    grid-row: 1;
+    align-self: start;
     width: auto;
-    margin: 0 var(--gutter) clamp(18px, 4svh, 34px);
-    max-height: 39svh;
+    margin: 0 var(--gutter) 10px;
+    padding-top: 8px;
+    min-height: min(12.5rem, 36svh);
+    max-height: 42svh;
+  }
+  .film-art {
+    grid-row: 2;
+    position: relative;
+    overflow: clip;
+    min-height: 0;
   }
   .film-copy h1 {
     font-size: clamp(38px, 11vw, 48px);
@@ -282,7 +283,11 @@ body:has(#film) footer {
   .film-cue h2 {
     font-size: 0.95rem;
   }
+  .film-cue p {
+    max-width: 44ch;
+  }
   .transport {
+    grid-row: 3;
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 0 14px;
@@ -321,19 +326,5 @@ body:has(#film) footer {
 }
 .film-copy a {color:inherit;display:inline-flex;align-items:center;min-height:44px;margin-top:.7rem;text-underline-offset:.36em}
 .film-copy a::after{content:'→';margin-left:.6em}
-@media(max-width:650px) and (orientation:portrait){
-  .film-copy{align-self:start;margin-top:1.2vh;height:auto;max-height:38svh}
-  .film-screen::before {
-    background: linear-gradient(
-      to bottom,
-      #191513 29%,
-      rgb(25 21 19 / 80%) 44%,
-      transparent 61%,
-      transparent 75%,
-      #15110f
-    );
-  }
-}
-
 .proof-caption strong{color:#ffd39a;border-bottom:2px dotted currentColor;font-family:Georgia,serif}
 .proof-caption [lang=ne]{font-family:Tiro,serif}
