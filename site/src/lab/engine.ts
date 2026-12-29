@@ -21,6 +21,8 @@ export interface Reading {
   settings: Settings;
 }
 
+const maxImageSide = 16_384;
+
 export function prepare(image: HTMLImageElement, settings: Settings) {
   const {naturalWidth: w, naturalHeight: h} = image;
   const longest = Math.max(w, h);
@@ -67,6 +69,19 @@ export class Reader {
       if (/\.hei[cf]$/i.test(name)) throw new Error("This browser cannot open this HEIC or HEIF image. Export it as JPEG or PNG.");
       throw new Error("This browser could not decode the picture.");
     }
+    const {naturalWidth: width, naturalHeight: height} = image;
+    if (width > maxImageSide || height > maxImageSide) {
+      throw new Error("This picture is too wide or tall. Resize it to 16,384 pixels or less on each side and try again.");
+    }
+    try {
+      return await this.recognize(image, width, height, settings, start);
+    } catch {
+      await this.dispose();
+      throw new Error("The reader could not process this picture. Try a smaller JPEG or PNG, or read it again.");
+    }
+  }
+
+  private async recognize(image: HTMLImageElement, width: number, height: number, settings: Settings, start: number): Promise<Reading> {
     const canvas = prepare(image, settings);
     if (!this.worker || this.language !== settings.lang) {
       await this.dispose();
@@ -81,7 +96,6 @@ export class Reader {
     }
     await this.worker.setParameters({tessedit_pageseg_mode: settings.psm as PSM, classify_enable_learning: "0"});
     const {data} = await this.worker.recognize(canvas, {}, {text: true, blocks: true});
-    const width = image.naturalWidth, height = image.naturalHeight;
     const sx = width / canvas.width, sy = height / canvas.height;
     const words: Word[] = [];
     for (const block of data.blocks ?? []) for (const para of block.paragraphs)

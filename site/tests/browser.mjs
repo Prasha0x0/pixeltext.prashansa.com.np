@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {readFile,stat,writeFile} from "node:fs/promises";
 import {chromium} from "playwright-core";
+import sharp from "sharp";
 import {serve} from "../scripts/serve.mjs";
 
 const hits = [];
@@ -13,7 +14,9 @@ try {
   const page = await browser.newPage({viewport:{width:320,height:750}});
   const errors = [], external = [];
   page.on("pageerror",e=>errors.push(e.message));
-  page.on("console",msg=>{if (/content security policy/i.test(msg.text())) errors.push(msg.text());});
+  page.on("console",msg=>{
+    if (msg.type()==="error" || /content security policy/i.test(msg.text())) errors.push(msg.text());
+  });
   page.context().on("request",req=>{
     if (/^https?:/.test(req.url()) && new URL(req.url()).origin!==origin) external.push(req.url());
   });
@@ -36,11 +39,25 @@ try {
   assert.deepEqual(await page.evaluate(()=>fetch("/ocr/models.json").then(r=>r.json())),
                    JSON.parse(await readFile("../results/models.json","utf8")));
   await page.locator("#animate").uncheck();
+  const beforeRejectedPictures = hits.length;
+  for (const [width,height] of [[32768,64],[64,32768]]) {
+    const buffer = await sharp({create:{width,height,channels:3,background:"white"}}).png().toBuffer();
+    await page.locator("#files").setInputFiles({name:"oversized.png",mimeType:"image/png",buffer});
+    await page.getByText("This picture is too wide or tall.",{exact:false}).waitFor();
+    assert.equal(await result.isVisible(),false);
+    assert.equal(await page.inputValue("#text"),"");
+    await page.getByRole("button",{name:"Remove oversized.png"}).click();
+  }
+  assert.ok(hits.slice(beforeRejectedPictures).every(h=>!h.path.startsWith("/ocr/")),
+    "Oversized pictures must be rejected before the reader loads");
   const pre = hits.length;
   await page.click("[data-sample=article]");
   await result.waitFor();
   assert.match(await page.inputValue("#text"),/Morning light/);
   assert.ok(await page.locator("#boxes rect").count()>2);
+  assert.ok(await result.locator("#leave-note").isVisible());
+  assert.equal(await page.locator("#text").getAttribute("aria-describedby"),"leave-note");
+  assert.deepEqual(errors,[]);
   const cold = hits.slice(pre);
   assert.deepEqual(cold.filter(h=>h.path.endsWith(".gz")).map(h=>h.path),["/ocr/lang/eng.traineddata.gz"]);
   assert.ok(cold.some(h=>h.path.endsWith("wasm.js")));

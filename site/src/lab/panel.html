@@ -21,7 +21,6 @@
 <p aria-live="polite" id="notice"></p>
 <ul id="gallery" aria-label="Pictures"></ul>
 <button id="clear" hidden>Clear pictures</button>
-<p id="leave-note" hidden>Leaving this page can clear your pictures and extracted text. Copy or download the text first to keep it.</p>
 </div><div class="proof-space"><div class="reading-status"><p id="status" role="status">Add a picture to begin.</p>
 <a id="view-result" href="#result" hidden>View extracted text</a></div>
 <figure id="empty-proof" class="empty-proof"><button class="sample-card" data-sample="tea-card">
@@ -31,6 +30,7 @@
 <div id="inspection" hidden><label for="inspect-word">Inspect a word</label>
 <select id="inspect-word"></select><output id="word-detail" for="inspect-word"></output></div>
 <button id="run" disabled>Read again</button> <button id="replay" type="button" hidden>Replay the lift</button>
-<div id="result" tabindex="-1" hidden><label>Extracted text<textarea readonly rows="6" id="text"></textarea></label>
+<div id="result" tabindex="-1" hidden><label>Extracted text<textarea readonly rows="6" id="text" aria-describedby="leave-note"></textarea></label>
 <p id="stats"></p><p>Dashed amber boxes mark scores below 90. A score is the engine's estimate.</p>
+<p id="leave-note">Leaving this page can clear your pictures and extracted text. Copy or download the text first to keep it.</p>
 <button id="copy">Copy text</button> <button id="download">Download text</button></div></div></div></section>

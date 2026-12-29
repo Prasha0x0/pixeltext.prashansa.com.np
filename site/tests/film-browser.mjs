@@ -4,6 +4,34 @@ import {chromium} from 'playwright';
 import {withBrowser} from '../scripts/preview.mjs';
 
 await withBrowser(async(origin,browser)=>{
+  for (const [width,height] of [[1440,900],[320,568]]) {
+    const cold = await browser.newPage({viewport:{width,height}});
+    const filmModule = Promise.withResolvers();
+    try {
+      await cold.route('**/Film.astro_*.js', async route => {
+        await filmModule.promise;
+        await route.continue();
+      });
+      await cold.goto(origin+'/?film=2', {waitUntil:'commit'});
+      await cold.waitForFunction(() => Array.from(document.styleSheets)
+        .some(sheet => sheet.href?.endsWith('/fonts/fonts.css')));
+      await cold.evaluate(() => document.fonts.ready);
+      const bounds = () => cold.evaluate(() => ['.film-copy','.film-art','.transport'].map(selector => {
+        const {x,y,width,height} = document.querySelector(selector).getBoundingClientRect();
+        return [x,y,width,height];
+      }));
+      assert.equal(await cold.locator('[data-play]').isVisible(),false);
+      const firstPaint = await bounds();
+      filmModule.resolve();
+      await cold.locator('[data-play]').waitFor();
+      await cold.waitForFunction(() => window.__film);
+      await cold.evaluate(() => window.__film.seek(13));
+      assert.deepEqual(await bounds(),firstPaint,`${width}×${height} film geometry changed after load or seek`);
+    } finally {
+      filmModule.resolve();
+      await cold.close();
+    }
+  }
   const page=await browser.newPage({viewport:{width:960,height:540}});
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));

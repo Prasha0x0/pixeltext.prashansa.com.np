@@ -6,7 +6,9 @@ await mkdir(base+"/core", {recursive:true});
 await mkdir(base+"/lang", {recursive:true});
 for (const file of ["tesseract.esm.min.js","tesseract.min.js.LICENSE.txt"])
   await copyFile("node_modules/tesseract.js/dist/"+file,base+"/"+file);
-await copyFile("node_modules/tesseract.js/dist/worker.min.js", base+"/worker.min.js");
+const workerDiagnostics = await readFile("scripts/ocr-diagnostics.js");
+const worker = await readFile("node_modules/tesseract.js/dist/worker.min.js");
+await writeFile(base+"/worker.min.js", Buffer.concat([workerDiagnostics, Buffer.from("\n"), worker]));
 for (const file of await readdir("node_modules/tesseract.js-core")) {
   if (file.endsWith("lstm.wasm.js")) await copyFile("node_modules/tesseract.js-core/"+file, base+"/core/"+file);
 }

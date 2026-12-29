@@ -162,7 +162,6 @@ export function mountLab(root: HTMLElement) {
       entries.set(item.id, entry);
     }
     const hasPictures = queue.pictures.length > 0;
-    get("leave-note").hidden = !hasPictures;
     if (hasPictures) window.addEventListener("beforeunload", warnBeforeLeaving);
     else window.removeEventListener("beforeunload", warnBeforeLeaving);
     get("empty-proof").hidden = !!p;

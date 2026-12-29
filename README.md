@@ -2,7 +2,7 @@
 
 # PixelText
 
-I read pictures in the browser. On the synthetic Nepali lines, selecting Nepali alone gave a mean word error rate of **1.5%**. Selecting Nepali and English together raised it to **5.0%**. The bilingual setting is useful when both scripts are on the page. [Measured settings](results/summary.json)
+PixelText extracts text from pictures in your browser. On the synthetic Nepali lines, selecting Nepali alone gave a mean word error rate of **1.5%**. Selecting Nepali and English together raised it to **5.0%**. The bilingual setting is useful when both scripts are on the page. [Measured settings](results/summary.json)
 
 ## Try a picture
 
@@ -20,7 +20,7 @@ Word boxes use coordinates in the original picture even when the reader enlarges
 
 ## What the pictures showed
 
-I tested individual labelled words from photographs and separately tested synthetic Nepali lines. Character error rate (CER) counts edits per reference character. Word error rate (WER) counts edits per reference word. A single wrong letter can make a whole word count as wrong.
+The benchmark scores individual labelled words from photographs and synthetic Nepali lines as separate sets. Character error rate (CER) counts edits per reference character. Word error rate (WER) counts edits per reference word. A single wrong letter can make a whole word count as wrong.
 
 | Reader and input | Pictures | Mean CER | Median CER | Mean WER | Median WER |
 |---|---:|---:|---:|---:|---:|
@@ -31,9 +31,9 @@ I tested individual labelled words from photographs and separately tested synthe
 
 These are single-language readings with the optional filters off. The source file includes bootstrap intervals for each mean and median. The English sample has cropped words from different photos. The synthetic Nepali lines repeat everyday vocabulary in three fonts. The Nepali results cover synthetic lines only. These two samples cannot rank languages by difficulty. [Full measurements](results/summary.json) · [Picture credits](data/README.md)
 
-On the English crops, enhancement reduced mean CER slightly. Enlargement helped more words match completely, although mean CER rose slightly. On the synthetic Nepali lines, using both filters together increased both error rates. I left the filters off by default. [Settings and timings](results/summary.json)
+On the English crops, enhancement reduced mean CER slightly. Enlargement helped more words match completely, although mean CER rose slightly. On the synthetic Nepali lines, using both filters together increased both error rates. Both filters are off by default. [Settings and timings](results/summary.json)
 
-The lab uses the packaged **best_int** models for all languages. With the optional filters off, best_int had lower mean character error on the English crops. Fast had lower mean word error on those crops and lower mean character and word error on the synthetic Nepali lines. The files load on demand. [Model sizes and digests](results/models.json) · [Fast and best_int comparison](results/summary.json)
+The lab uses the packaged **best_int** files for every language. This keeps the model family fixed when comparing filter and language settings, and lets the settings benchmark use the same files as the lab. With both filters off, best_int had lower mean character error on the English crops. Fast had lower mean word error on those crops and lower mean character and word error on the synthetic Nepali lines. Fast also had lower median time per picture on both sets (14 vs 19.5 ms on the English crops and 33 vs 51 ms on the synthetic Nepali lines). The comparison covers English and synthetic Nepali. The files load on demand. [Model sizes and digests](results/models.json) · [Fast and best_int comparison](results/summary.json)
 
 ## How sure is a word?
 
