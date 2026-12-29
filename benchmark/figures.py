@@ -7,7 +7,7 @@ from pathlib import Path
 
 def figures():
     buckets = json.loads(Path("results/calibration.json").read_text())
-    chart = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 395" role="img"><title>Word confidence and observed accuracy</title><desc>Circles show English photo crops. Squares show synthetic Nepali lines. Empty bins have no mark. The diagonal represents perfect calibration.</desc><rect width="650" height="395" fill="#faf6ec"/><g fill="#30291e" font-family="sans-serif" font-size="15">']
+    chart = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 395" role="img"><title>Word confidence and observed accuracy</title><desc>Tesseract word predictions with one language selected and both optional filters off. Circles show English photo crops. Squares show synthetic Nepali lines. Empty bins have no mark. The diagonal represents perfect calibration.</desc><rect width="650" height="395" fill="#faf6ec"/><g fill="#30291e" font-family="sans-serif" font-size="15">']
     for tick in range(0,101,20):
         x,y = 80+tick*5,305-tick*2.45
         chart.append(f'<path d="M80 {y}H580" stroke="#ded8cc"/><text x="68" y="{y+5}" text-anchor="end">{tick}%</text><text x="{x}" y="330" text-anchor="middle">{tick}</text>')
@@ -24,6 +24,7 @@ def figures():
     Path("figures/calibration.svg").write_text("\n".join(chart)+"\n")
     table = ["# Word confidence and observed accuracy", "",
              "![Confidence against observed word accuracy](calibration.svg)", "",
+             "The chart uses Tesseract word predictions with one language selected and both optional filters off.", "",
              "Each cell counts exact matches among the predicted words in that confidence bin. The upper edge belongs to the next bin, except for the final bin, which includes 100.", "",
              "| Confidence | English photo crops | Synthetic Nepali lines |","|---|---:|---:|"]
     for english, nepali in zip(buckets["english"], buckets["nepali"]):

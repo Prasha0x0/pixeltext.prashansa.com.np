@@ -46,21 +46,19 @@ function stopsReducedFilm(still: boolean) {
 
 function labelMotion(still: boolean) {
   if (!motionButton) return;
-  let action = 'Pause motion';
+  const resume = still && !stopsReducedFilm(still);
   let label = hasFilm && !filmPaused ? 'Pause motion and film' : 'Pause motion on this page';
-  if (stopsReducedFilm(still)) {
-    action = 'Pause film';
+  if (still && !resume) {
     label = 'Pause film from header';
   } else if (motion === '1' && hasFilm && !filmPaused) {
-    action = reduced.matches ? 'Resume film' : 'Resume motion';
     label = reduced.matches ? 'Resume film from header' : 'Resume motion and film';
   } else if (still) {
-    action = 'Enable motion';
     label = 'Enable motion on this page';
   }
   motionButton.hidden = false;
-  motionButton.textContent = action;
+  motionButton.toggleAttribute('data-resume', resume);
   motionButton.setAttribute('aria-label', label);
+  motionButton.title = label;
 }
 
 function showMotion() {

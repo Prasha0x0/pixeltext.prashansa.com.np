@@ -14,7 +14,7 @@ def test_public_tree():
         path = Path(name)
         assert not any(p in hidden_names or p.startswith((".ag"+"ent",".cla"+"ude",".e"+"nv")) for p in path.parts), name
         assert path.parts[0] != "sou"+"rce", name
-        if path.suffix.lower() in {".png",".jpg",".ttf",".webp"}:
+        if path.suffix.lower() in {".png",".jpg",".ttf",".webp"} or name == "site/public/paper/pixeltext.pdf":
             continue
         content = path.read_text()
         for pattern in forbidden:

@@ -8,7 +8,7 @@ const y=(n:number)=>128-n*100;
 <figure>
   <svg viewBox="0 0 420 177" role="img" aria-labelledby="chartTitle chartDesc">
     <title id="chartTitle">Correct words by confidence range</title>
-    <desc id="chartDesc">Dots represent English photo crops and squares represent synthetic Nepali lines. Marks sit at the midpoint of each confidence range. The diagonal shows perfect agreement between score and accuracy.</desc>
+    <desc id="chartDesc">Tesseract word predictions with one language selected and both optional filters off. Dots represent English photo crops and squares represent synthetic Nepali lines. Marks sit at the midpoint of each confidence range. The diagonal shows perfect agreement between score and accuracy.</desc>
     {[0,.5,1].map(n=><g><line x1="40" x2="390" y1={y(n)} y2={y(n)} class="gridline"/><text x="35" y={y(n)+4} text-anchor="end">{n*100}%</text></g>)}
     <path d="M40 128L390 28" fill="none" class="diagonal"/>
     {rows.map(({e,n},i)=><g>
@@ -18,9 +18,9 @@ const y=(n:number)=>128-n*100;
     {[0,50,100].map(n=><text x={40+3.5*n} y="149" text-anchor="middle">{n}</text>)}
     <text x="215" y="170" text-anchor="middle">Reported confidence ranges</text>
   </svg>
-  <figcaption>Fraction of words that matched. Circles show English photo crops. Squares show synthetic Nepali.</figcaption>
+  <figcaption>Fraction of Tesseract word predictions that matched, with one language selected and both optional filters off. Circles show English photo crops. Squares show synthetic Nepali.</figcaption>
 </figure>
-<p>At a confidence score of {bins.nepali.at(-1)!.low}, {exact.nepali.correct} of {exact.nepali.total} synthetic Nepali words matched. No English crop received that exact score. A missed word has no box and no score.</p>
+<p>At a confidence score of exactly {bins.nepali.at(-1)!.low}, {exact.nepali.correct} of {exact.nepali.total} synthetic Nepali words matched. No scored English word received that exact score. A missed word has no box and no score.</p>
 <details><summary>Read the chart as a table</summary><table><caption>Correct predictions / scored words</caption><thead><tr><th>Confidence range</th><th>English</th><th>Synthetic Nepali</th></tr></thead><tbody>
 {rows.map(({e,n},i)=><tr><th>{e.low} to {i===rows.length-1?'':'under '}{e.high}</th><td>{e.correct} / {e.total}</td><td>{n.correct} / {n.total}</td></tr>)}
 </tbody></table></details>

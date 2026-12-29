@@ -33,7 +33,10 @@ async function report(type, value) {
 async function assertMotion(page, label, still, playing) {
   const header = page.locator('#still-toggle');
   await page.getByRole('button', { name: label, exact: true }).waitFor();
-  assert.ok(label.startsWith(await header.textContent()));
+  assert.equal(await header.getAttribute('title'), label);
+  const resumes = label.startsWith('Resume') || label.startsWith('Enable');
+  assert.equal(await header.locator('.motion-play').isVisible(), resumes);
+  assert.equal(await header.locator('.motion-pause').isVisible(), !resumes);
   assert.equal(await page.locator('html').getAttribute('data-still'), still ? '' : null);
   await page.getByRole('button', { name: playing ? 'Pause film' : 'Play film', exact: true }).waitFor();
   await page.locator('#film[data-tier="stills"]').waitFor();
@@ -124,7 +127,7 @@ if (parts.includes('lighthouse')) {
                 ]
               : [
                   [320, 695],
-                  [375, 844],
+                  [390, 844],
                   [667, 375],
                 ]) {
               await page.setViewportSize({ width, height });
@@ -142,7 +145,7 @@ if (parts.includes('lighthouse')) {
                       screen.left === 0,
                     fits: copy.top >= bounds('.mast').bottom - 1 && copy.bottom <= controls.top + 1,
                     targets: [
-                      ...document.querySelectorAll('.transport :is(button,input,a,summary)'),
+                      ...document.querySelectorAll('#still-toggle, .transport :is(button,input,a,summary)'),
                     ].every((el) => {
                       const r = el.getBoundingClientRect();
                       return r.width >= 44 && r.height >= 44;

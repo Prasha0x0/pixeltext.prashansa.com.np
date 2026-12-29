@@ -7,7 +7,12 @@ const home = Astro.url.pathname === '/';
   <a class="brand" href="/"><img src="/favicon.svg" width="28" height="28" alt=""/>{config.name}</a>
   <nav aria-label="Primary">{routes.slice(1).map(route=><a href={route} aria-current={Astro.url.pathname===route?'page':undefined}>{route.split('/')[1]}</a>)}</nav>
   <button hidden id="theme-toggle" type="button" class="chrome-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 5a7 7 0 0 1 0 14z" fill="currentColor"/></svg><span>Theme</span></button>
-  <button hidden id="still-toggle" type="button" class="page-motion">Pause motion</button>
+  <button hidden id="still-toggle" type="button" class="chrome-icon" aria-label="Pause motion">
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path class="motion-pause" d="M9 6v12m6-12v12"/>
+      <path class="motion-play" d="m9 6 9 6-9 6z"/>
+    </svg>
+  </button>
   {home && routes.length>1 && <details class="mobile-menu"><summary>Menu</summary>
     <nav aria-label="Pages">{routes.slice(1).map(r=><a href={r}>{r.split('/')[1]}</a>)}</nav>
   </details>}
@@ -18,5 +23,7 @@ const home = Astro.url.pathname === '/';
   .mast button.chrome-icon {display:inline-flex;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:transparent;align-items:center;justify-content:center}
   .chrome-icon svg {width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5}
   .chrome-icon span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .mast .page-motion {min-height:44px;padding:0 .45em;font-size:.8rem;white-space:nowrap}
+  #still-toggle {flex-shrink:0}
+  #still-toggle[data-resume] .motion-pause,
+  #still-toggle:not([data-resume]) .motion-play {display:none}
 </style>

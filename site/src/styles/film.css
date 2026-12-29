@@ -323,7 +323,16 @@ body:has(#film) footer {
 .film-copy a::after{content:'→';margin-left:.6em}
 @media(max-width:650px) and (orientation:portrait){
   .film-copy{align-self:start;margin-top:1.2vh;height:auto;max-height:38svh}
-  .film-screen::before{background:linear-gradient(to bottom,#191513 0%,#191513 29%,transparent 48%,transparent 75%,#15110f)}
+  .film-screen::before {
+    background: linear-gradient(
+      to bottom,
+      #191513 29%,
+      rgb(25 21 19 / 80%) 44%,
+      transparent 61%,
+      transparent 75%,
+      #15110f
+    );
+  }
 }
 
 .proof-caption strong{color:#ffd39a;border-bottom:2px dotted currentColor;font-family:Georgia,serif}

@@ -10,13 +10,13 @@ await withBrowser(async(origin,browser)=>{
   await page.goto(origin);
   await page.locator('#film[data-tier="stills"]').waitFor();
   const motion=page.locator('#still-toggle');
-  assert.equal(await motion.innerText(),'Pause film');
+  await page.getByRole('button',{name:'Pause film from header',exact:true}).waitFor();
   await page.getByRole('button',{name:'Pause film',exact:true}).waitFor();
   await motion.click();
-  assert.equal(await motion.innerText(),'Resume film');
+  await page.getByRole('button',{name:'Resume film from header',exact:true}).waitFor();
   await page.getByRole('button',{name:'Play film',exact:true}).waitFor();
   await motion.click();
-  assert.equal(await motion.innerText(),'Pause film');
+  await page.getByRole('button',{name:'Pause film from header',exact:true}).waitFor();
   assert.ok(await page.locator('html').evaluate(el=>el.hasAttribute('data-still')));
   await page.goto(origin+'/?film=live');
   const canvas=page.locator('#film[data-tier="scene"] canvas[data-thread]');

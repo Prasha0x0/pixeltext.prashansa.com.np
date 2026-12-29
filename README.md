@@ -33,13 +33,13 @@ These are single-language readings with the optional filters off. The source fil
 
 On the English crops, enhancement reduced mean CER slightly. Enlargement helped more words match completely, although mean CER rose slightly. On the synthetic Nepali lines, using both filters together increased both error rates. I left the filters off by default. [Settings and timings](results/summary.json)
 
-I chose the packaged **best_int** models for all languages. On the English crops this model made fewer character edits on average than fast, although fast got more whole words right. Fast also had a lower character error rate on the synthetic Nepali lines. I prioritized English character accuracy and a single pinned source for every language. The files load on demand. [Model sizes and digests](results/models.json) · [Fast and best_int comparison](results/summary.json)
+The lab uses the packaged **best_int** models for all languages. With the optional filters off, best_int had lower mean character error on the English crops. Fast had lower mean word error on those crops and lower mean character and word error on the synthetic Nepali lines. The files load on demand. [Model sizes and digests](results/models.json) · [Fast and best_int comparison](results/summary.json)
 
 ## How sure is a word?
 
 ![Calibration by reported word confidence](figures/calibration.svg)
 
-At exactly 90 confidence, all 15 scored synthetic Nepali words matched. No English word received that exact score. [Exact-score counts](results/confidence90.json)
+The chart and exact-score counts use Tesseract word predictions with one language selected and both optional filters off. At exactly 90 confidence, all 15 scored synthetic Nepali words matched. No scored English word received that exact score. [Exact-score counts](results/confidence90.json)
 
 In the highest confidence bin, 22 of 22 English predictions and 841 of 842 synthetic Nepali predictions matched their references. The English bin contains too few words to promise that score on another picture. A word that the reader misses gets no confidence score. It still counts toward WER. [Calibration table](figures/calibration.md) · [Ten errors with their references](figures/errors.svg)
 
@@ -51,6 +51,6 @@ The reusable lab starts at `mountLab(element)` in `site/src/lab/mount.ts`. It re
 
 From `site/`, `npm run verify` builds the static pages and paper PDF, checks types, runs the fast tests and checks local links. `node tests/browser.mjs` reads real pictures under the built security headers. `npm run stills` captures the chapters from the live scene. The frame measurement times a full-film sample on software graphics. [Recorded frame times](results/film.json)
 
-The build dependency audit has open findings in the Astro and SVGO dependency chain. A compatible dependency update is pending.
+The build dependency audit has open findings in the Astro and SVGO dependency chain.
 
 Code and original material use the MIT licence. External photos, labels and fonts have their own licences. [Licence](LICENSE) · [Citation](CITATION.cff) · [Data sources](data/README.md)

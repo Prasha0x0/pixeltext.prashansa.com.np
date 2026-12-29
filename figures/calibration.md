@@ -2,6 +2,8 @@
 
 ![Confidence against observed word accuracy](calibration.svg)
 
+The chart uses Tesseract word predictions with one language selected and both optional filters off.
+
 Each cell counts exact matches among the predicted words in that confidence bin. The upper edge belongs to the next bin, except for the final bin, which includes 100.
 
 | Confidence | English photo crops | Synthetic Nepali lines |
