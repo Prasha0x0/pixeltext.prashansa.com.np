@@ -24,6 +24,9 @@ body:has(#film) footer {
   grid-template-rows: minmax(0, 1fr) auto;
   padding-top: max(72px, calc(env(safe-area-inset-top) + 60px));
 }
+.film-art {
+  z-index: 0;
+}
 .film-art,
 .film-art :is(canvas, picture, img, .film-stills) {
   position: absolute;
@@ -269,12 +272,17 @@ body:has(#film) footer {
   }
 }
 @media (max-width: 650px) and (orientation: portrait) {
+  .film-art img {
+    object-position: center top;
+  }
   .film-screen {
     grid-template-rows: auto minmax(0, 1fr) auto;
-    background: radial-gradient(ellipse 110% 62% at 70% 51%, #293a41, transparent 74%), var(--shade);
   }
   .film-screen::before {
-    content: none;
+    grid-area: 1 / 1 / 2 / 2;
+    inset: calc(-1 * max(72px, env(safe-area-inset-top) + 60px)) 0 -5rem;
+    background: linear-gradient(to bottom, #160f0a93, #1c140e99 calc(100% - 5rem),
+      #1c140e26 calc(100% - 2rem), transparent);
   }
   .film-copy {
     grid-row: 1;
@@ -285,14 +293,6 @@ body:has(#film) footer {
     min-height: min(12.5rem, 36svh);
     max-height: none;
     overflow: visible;
-  }
-  .film-art {
-    grid-row: 2;
-    position: relative;
-    overflow: clip;
-    min-height: 0;
-    /* Let the same light show through the top edge of every artwork layer. */
-    mask-image: linear-gradient(to bottom, transparent, black clamp(32px, 8svh, 64px));
   }
   .film-copy h1 {
     font-size: clamp(38px, 11vw, 48px);

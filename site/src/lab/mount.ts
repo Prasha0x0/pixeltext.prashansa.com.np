@@ -9,6 +9,8 @@ export function mountLab(root: HTMLElement) {
   const language = get<HTMLSelectElement>("language"), text = get<HTMLTextAreaElement>("text");
   const notice = get("notice");
   const languages=Object.fromEntries(Array.from(language.options,option=>[option.value,option.text]));
+  const layout = get<HTMLSelectElement>("layout");
+  const layouts = Object.fromEntries(Array.from(layout.options, option => [option.value, option.text]));
   let sizes: Record<string,{bytes:number}> = {};
   function showSize() {
     const codes = language.value.split("+");
@@ -18,8 +20,10 @@ export function mountLab(root: HTMLElement) {
   }
   showSize();
   void fetch("/ocr/models.json").then(r=>r.json()).then(data=>{sizes=data; showSize();}).catch(()=>{});
-  language.onchange = showSize;
-  const settings = ()=>({lang:language.value,psm:get<HTMLSelectElement>("layout").value,
+  function clearNotice() { notice.textContent = ""; }
+  language.onchange = () => { clearNotice(); showSize(); };
+  for (const field of [layout, get("enhance"), get("enlarge")]) field.onchange = clearNotice;
+  const settings = ()=>({lang:language.value,psm:layout.value,
     enhance:get<HTMLInputElement>("enhance").checked,enlarge:get<HTMLInputElement>("enlarge").checked});
   let closed = false;
   let pending: Promise<unknown> = Promise.resolve();
@@ -41,6 +45,7 @@ export function mountLab(root: HTMLElement) {
     const index = queue.pictures.findIndex(p=>p.id===id);
     const p = queue.pictures[index];
     const moveFocus = entries.get(id)?.contains(document.activeElement);
+    clearNotice();
     queue.remove(id);
     if (moveFocus) {
       const next = queue.pictures[index] ?? queue.pictures[index - 1];
@@ -152,7 +157,7 @@ export function mountLab(root: HTMLElement) {
       thumb.alt = ""; thumb.src = item.url;
       select.append(thumb, item.name);
       select.setAttribute("aria-current",String(item===p));
-      select.onclick = ()=>{queue.select(item.id);};
+      select.onclick = ()=>{clearNotice(); queue.select(item.id);};
       const del = document.createElement("button");
       del.textContent = "Remove";
       del.setAttribute("aria-label","Remove "+item.name);
@@ -175,6 +180,16 @@ export function mountLab(root: HTMLElement) {
     get("status").textContent = !p ? "Add a picture to begin." : p.error ??
       ({queued:"Queued",reading:"Reading",ready:r?.text ? "Finished" : "No readable text",failed:"Could not read"})[p.state]
       +" · "+p.name+" · "+languages[p.settings.lang];
+    const attribution = get("read-settings");
+    if (r) {
+      const used = r.settings;
+      attribution.textContent = "Read with "+languages[used.lang]+" · "+layouts[used.psm]
+        +" · Enhance contrast "+(used.enhance ? "on" : "off")
+        +" · Enlarge small pictures "+(used.enlarge ? "on" : "off");
+      if (!r.text) get("status").textContent += ". "+attribution.textContent;
+    } else {
+      attribution.textContent = "";
+    }
     get("result").hidden = !r?.text;
     get("view-result").hidden = !r?.text;
     text.value = r?.text ?? "";
@@ -245,10 +260,11 @@ export function mountLab(root: HTMLElement) {
     } catch {notice.textContent = "Use your browser’s paste shortcut to add a copied picture.";}
   };
   root.querySelectorAll<HTMLButtonElement>("[data-sample]").forEach(b=>b.onclick=()=>{
+    clearNotice();
     const kind = b.dataset.sample!;
     if (kind === "menu" || kind === "tea-card") {
       language.value = "nep+eng";
-      get<HTMLSelectElement>("layout").value = "6";
+      layout.value = "6";
       showSize();
       notice.textContent = "This sample uses Nepali with English and the text block layout.";
     }
@@ -261,7 +277,7 @@ export function mountLab(root: HTMLElement) {
     const ticket=revision;
     void animateReading(reading,get<HTMLImageElement>("photo"),ticket).catch(()=>{if(ticket===revision)stopEffect();});
   };
-  get("run").onclick = ()=>queue.retry(settings());
+  get("run").onclick = ()=>{clearNotice(); queue.retry(settings());};
   get("clear").onclick = () => {
     queue.pictures.slice().forEach(p=>remove(p.id));
     picker.focus();

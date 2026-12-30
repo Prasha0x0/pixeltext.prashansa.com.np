@@ -1,21 +1,20 @@
 ---
-import {existsSync} from 'node:fs';
 import config from '../../site.config.mjs';
 import '../styles/film.css';
 import menu from '../data/menu.json';
 const mistake=menu.words.reduce((a,b)=>a.confidence<b.confidence?a:b);
 const { film } = config;
-const portraits = film.chapters.filter(c => existsSync('public/film/'+c.id+'-portrait.webp')).map(c=>c.id);
 const focus = (film as typeof film & { focus?: string }).focus ?? 'right';
 ---
 <section id="film" aria-labelledby="film-title" tabindex="0" data-focus={focus}>
   <div class="film-screen">
     <div class="film-art" aria-hidden="true">
       <picture class="film-poster">
+        <source media="(max-width: 650px) and (max-height: 650px) and (orientation:portrait)" srcset="/film/compact.webp"/>
         <source media="(max-width: 650px) and (orientation:portrait)" srcset="/film/tall.webp"/>
         <img src="/film/wide.webp" width="1440" height="900" alt="" fetchpriority="high"/>
       </picture>
-      <div class="film-stills" data-portraits={portraits.join(' ')}></div>
+      <div class="film-stills"></div>
     </div>
     <div class="film-copy">
       <h1 id="film-title">{config.name}</h1>

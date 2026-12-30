@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import sharp from 'sharp';
 
 export async function checkPhoneFilm(origin, browser, mode) {
   // Without script the opening poster and its first caption stay on screen.
@@ -6,6 +7,7 @@ export async function checkPhoneFilm(origin, browser, mode) {
   const frames = scripted
     ? [[2, 'Paper'], [7, 'Scan'], [13, 'Proof'], [19, 'Return']]
     : [[0, 'Paper']];
+  let minimumContrast=Infinity;
   for (const colorScheme of ['light', 'dark']) {
     const page = await browser.newPage({
       viewport: { width: 390, height: 844 }, javaScriptEnabled: scripted, colorScheme
@@ -19,6 +21,11 @@ export async function checkPhoneFilm(origin, browser, mode) {
       await page.evaluate(() => document.fonts.ready);
       for (const [width, height] of [[360, 844], [390, 844], [430, 844], [320, 568]]) {
         await page.setViewportSize({ width, height });
+        if (!scripted) await page.reload();
+        const poster=page.locator('.film-poster img');
+        await poster.evaluate(img=>img.decode());
+        const asset=height<=650 ? 'compact' : 'tall';
+        assert.ok((await poster.evaluate(img=>img.currentSrc)).endsWith('/'+asset+'.webp'));
         let firstArt;
         for (const [seconds, chapter] of frames) {
           if (scripted) await page.evaluate(t => window.__film.seek(t), seconds);
@@ -35,24 +42,27 @@ export async function checkPhoneFilm(origin, browser, mode) {
             const contains = (outer, inner) => inner.top >= outer.top && inner.bottom <= outer.bottom
               && inner.left >= outer.left && inner.right <= outer.right;
             const layers = [...document.querySelectorAll('.film-art canvas, .film-art img')];
-            const showing = mode === 'scene' ? layers.find(el => el.tagName === 'CANVAS')
-              : layers.find(el => el.tagName === 'IMG' && el.complete && el.naturalWidth > 0);
+            const still = layers.find(el => el.closest('.film-stills') && Number(el.style.opacity) === 1);
+            const showing = mode === 'scene' ? layers.find(el => el.tagName === 'CANVAS') :
+              still ?? document.querySelector('.film-poster img');
+            const scrimHeight = parseFloat(getComputedStyle(document.querySelector('.film-screen'), '::before').height);
             return {
+              scrimFits: scrimHeight >= copy.bottom && scrimHeight < transport.top,
               art: [art.top, art.height],
-              artFadesIntoBackground: getComputedStyle(document.querySelector('.film-art')).maskImage
-                .startsWith('linear-gradient'),
               chapter: document.querySelector('.scrub output').textContent,
-              layersFit: Boolean(showing) && layers.every(el => {
+              layersFit: Boolean(showing) && (!(showing instanceof HTMLImageElement) || (showing.complete && showing.naturalWidth>0)) && layers.every(el => {
                 const box = el.getBoundingClientRect();
-                return box.top >= art.top && box.bottom <= art.bottom && box.left >= art.left && box.right <= art.right;
+                return box.top === art.top && box.bottom === art.bottom && box.left === art.left && box.right === art.right;
               }),
               screenFits: screen.top === 0 && screen.width === innerWidth && screen.height === innerHeight,
               copyFits: copy.top >= mast.bottom && copyElement.scrollHeight <= copyElement.clientHeight
                 && contains(copy, rect('.film-copy a')) && cues.length === 1
                 && [...cues[0].children].every(el => contains(copy, el.getBoundingClientRect())
                   && parseFloat(getComputedStyle(el).fontSize) >= 15),
-              captionGap: art.top - copy.bottom,
-              sceneFits: art.width === innerWidth && art.height >= innerHeight / 3 && art.bottom <= transport.top,
+              caption: {x:Math.floor(copy.x), y:Math.floor(copy.y),
+                width:Math.floor(copy.width), height:Math.floor(copy.height)},
+              sceneFits: art.top === screen.top && art.left === screen.left
+                && art.width === innerWidth && art.bottom === transport.bottom,
               controlsFit: transport.bottom === screen.bottom && targets.every(el => {
                 const r = el.getBoundingClientRect();
                 const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
@@ -63,18 +73,65 @@ export async function checkPhoneFilm(origin, browser, mode) {
             };
           }, mode);
           const at = `${width}×${height}, ${seconds}s, ${mode}, ${colorScheme}`;
-          assert.ok(layout.captionGap >= 0, `${at}: artwork overlaps caption by ${-layout.captionGap}px`);
+
           assert.equal(layout.chapter, chapter, at);
           firstArt ??= layout.art;
           assert.deepEqual(layout.art, firstArt, at + ' chapter changed the artwork position or height');
-          for (const key of ['layersFit', 'screenFits', 'copyFits', 'sceneFits', 'controlsFit', 'artFadesIntoBackground']) {
+          for (const key of ['layersFit', 'screenFits', 'copyFits', 'sceneFits', 'controlsFit', 'scrimFits']) {
             assert.ok(layout[key], at + ' ' + key + ' ' + JSON.stringify(layout.art));
           }
           assert.equal(layout.overflow, 0, at);
+          minimumContrast=Math.min(minimumContrast, await checkCaptionBackdrop(page, layout.caption, at));
         }
       }
     } finally {
       await page.close();
     }
   }
+  console.log('Phone '+mode+', both themes: lowest caption contrast '+minimumContrast.toFixed(2)+':1');
+}
+
+async function checkCaptionBackdrop(page, clip, at) {
+  // Hide only the HTML ink, preserving its layout and the player’s own scrim.
+  const sheet = await page.evaluateHandle(() => {
+    const style = new CSSStyleSheet();
+    style.replaceSync('.film-copy > * { opacity: 0 !important; }');
+    document.adoptedStyleSheets.push(style);
+    return style;
+  });
+  let image, rawScene;
+  try {
+    image = await page.screenshot({clip});
+    await sheet.evaluate(style => style.insertRule('.film-screen::before { visibility:hidden !important; }'));
+    rawScene = await page.screenshot({clip});
+  } finally {
+    await sheet.evaluate(style => { document.adoptedStyleSheets = document.adoptedStyleSheets.filter(s => s!==style); });
+    await sheet.dispose();
+  }
+  const {data, info} = await sharp(image).removeAlpha().raw().toBuffer({resolveWithObject:true});
+  const linear = v => v<=10 ? v/3294.6 : ((v/255+.055)/1.055)**2.4;
+  let lightest = 0;
+  for (let i=0;i<data.length;i+=info.channels) {
+    lightest = Math.max(lightest,.2126*linear(data[i])+.7152*linear(data[i+1])+.0722*linear(data[i+2]));
+  }
+  // Use the dimmer amber proof mark as a conservative bound for all copy.
+  const proofInk = .2126+.7152*linear(211)+.0722*linear(154);
+  const contrast = (proofInk+.05)/(lightest+.05);
+  assert.ok(contrast>=4.5, `${at}: caption contrast ${contrast.toFixed(2)}`);
+
+  // Check the artwork with the scrim removed. A dark printed stroke on
+  // paper has light pixels on both sides. A plain paper edge has only one.
+  const gray = await sharp(rawScene).greyscale().raw().toBuffer();
+  const {width, height} = info;
+  let strokes = 0;
+  for (let y=3;y<height-3;y++) {
+    for (let x=3;x<width-3;x++) {
+      const i=y*width+x;
+      const across=Math.min(gray[i-3], gray[i+3]);
+      const down=Math.min(gray[i-3*width], gray[i+3*width]);
+      if (Math.max(across,down)-gray[i] > 48) strokes++;
+    }
+  }
+  assert.ok(strokes < width*height*.0005, `${at}: printed detail behind caption`);
+  return contrast;
 }

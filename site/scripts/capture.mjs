@@ -9,7 +9,7 @@ import { withBrowser } from './preview.mjs';
 const {
   values,
   positionals: [mode],
-} = parseArgs({ options: { out: { type: 'string' } }, allowPositionals: true });
+} = parseArgs({ options: { out: { type: 'string' }, 'portrait-only': {type: 'boolean'} }, allowPositionals: true });
 if (!['card', 'stills', 'sheet'].includes(mode)) throw Error('Choose card, stills or sheet');
 const dir = resolve(
   values.out ?? (mode === 'card' ? 'reports/card' : mode === 'sheet' ? 'reports' : 'public'),
@@ -18,74 +18,87 @@ await mkdir(dir, { recursive: true });
 const { film } = config;
 await withBrowser(
   async (origin, browser) => {
-    const page = await browser.newPage({
-      viewport: { width: 1200, height: 750 },
-      deviceScaleFactor: 1,
-    });
-    await page.goto(origin + '/?film=0');
-    await page.waitForFunction(() => window.__film);
-    await page.evaluate(() => {
-      // Use a constructed stylesheet so the site's CSP can stay in effect.
-      const styles = new CSSStyleSheet();
-      styles.replaceSync(`
-        .film-poster, .film-stills, .film-screen::before,
-        .film-copy, .mast[data-film-header], .transport {
-          visibility: hidden !important;
-        }
-      `);
-      document.adoptedStyleSheets = [...document.adoptedStyleSheets, styles];
-    });
-    const art = page.locator(film.capture ?? '.film-art');
-    await art.evaluate((el) => {
-      Object.assign(el.style, {
-        position: 'fixed',
-        inset: '0',
-        height: '100vh',
-        width: '100vw',
-        zIndex: '20',
-        boxSizing: 'border-box',
-        margin: '0',
-        minWidth: '0',
-        minHeight: '0',
-        maxWidth: 'none',
-        maxHeight: 'none',
+    async function openStage(deviceScaleFactor) {
+      const page = await browser.newPage({
+        viewport: { width: 1200, height: 750 },
+        deviceScaleFactor,
       });
-      if (getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)')
-        el.style.backgroundColor = 'var(--film-ground)';
-      el.parentElement.style.isolation = 'auto';
-    });
-    async function size(width, height) {
-      await page.setViewportSize({ width, height });
-      await page.evaluate(
-        () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
-      );
+      await page.goto(origin + '/?film=0');
+      await page.waitForFunction(() => window.__film);
+      await page.evaluate(() => {
+        // Use a constructed stylesheet so the site's CSP can stay in effect.
+        const styles = new CSSStyleSheet();
+        styles.replaceSync(`
+          .film-poster, .film-stills, .film-screen::before,
+          .film-copy, .mast[data-film-header], .transport {
+            visibility: hidden !important;
+          }
+        `);
+        document.adoptedStyleSheets = [...document.adoptedStyleSheets, styles];
+      });
+      const art = page.locator(film.capture ?? '.film-art');
+      await art.evaluate((el) => {
+        Object.assign(el.style, {
+          position: 'fixed',
+          inset: '0',
+          height: '100vh',
+          width: '100vw',
+          zIndex: '20',
+          boxSizing: 'border-box',
+          margin: '0',
+          minWidth: '0',
+          minHeight: '0',
+          maxWidth: 'none',
+          maxHeight: 'none',
+        });
+        if (getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)')
+          el.style.backgroundColor = 'var(--film-ground)';
+        el.parentElement.style.isolation = 'auto';
+      });
+      async function size(width, height) {
+        await page.setViewportSize({ width, height });
+        await page.evaluate(
+          () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+        );
+      }
+      async function frame(t) {
+        await page.evaluate(async (t) => {
+          await window.__film.seek(t);
+          if (document.querySelector('#film').dataset.tier !== 'scene')
+            throw Error('Capture requires the real scene');
+        }, t);
+        return art.screenshot({ timeout: 10000 });
+      }
+      return {size, frame, close:()=>page.close()};
     }
-    async function frame(t) {
-      await page.evaluate(async (t) => {
-        await window.__film.seek(t);
-        if (document.querySelector('#film').dataset.tier !== 'scene')
-          throw Error('Capture requires the real scene');
-      }, t);
-      return art.screenshot({ timeout: 10000 });
-    }
+    const {size, frame, close} = await openStage(1);
     if (mode === 'stills') {
       await mkdir(join(dir, 'film'), { recursive: true });
-      async function save(t, w, h, path) {
-        await size(w, h);
+      async function save(stage, t, w, h, path) {
+        await stage.size(w, h);
         const dest = join(dir, path);
-        await sharp(await frame(t)).toFile(dest);
+        await sharp(await stage.frame(t)).toFile(dest);
         if (dir === resolve('public')) {
           await mkdir('dist/film', { recursive: true });
           await copyFile(dest, join('dist', path));
         }
       }
-      for (const c of film.chapters) {
-        await save(c.still, 1200, 750, 'film/' + c.id + '.webp');
-        await save(c.still, 640, 1384, 'film/' + c.id + '-portrait.webp');
+      if (!values['portrait-only']) {
+        const desktop={size,frame};
+        for (const c of film.chapters) await save(desktop,c.still,1200,750,'film/'+c.id+'.webp');
+        await save(desktop,film.poster.wide,1440,900,'film/wide.webp');
+        await save(desktop,film.poster.og,1200,630,'og.png');
       }
-      await save(film.poster.wide, 1440, 900, 'film/wide.webp');
-      await save(film.poster.tall, 640, 1384, 'film/tall.webp');
-      await save(film.poster.og, 1200, 630, 'og.png');
+      await close();
+      // Render the CSS layout of each phone at double density so the caption
+      // and transport reserve the same space in the still as in the live film.
+      const phone=await openStage(2);
+      for (const [width,height,suffix] of [[390,844,'portrait'],[320,568,'compact']]) {
+        for (const c of film.chapters)
+          await save(phone,c.still,width,height,'film/'+c.id+'-'+suffix+'.webp');
+        await save(phone,film.poster.tall,width,height,'film/'+(suffix==='portrait'?'tall':suffix)+'.webp');
+      }
+      await phone.close();
     } else if (mode === 'sheet') {
       await size(480, 300);
       const tiles = [];

@@ -30,6 +30,8 @@ test('camera, beam and proof mark follow the four chapters and close the loop',(
   assert.ok(frameAt(20).mark<1);
   assert.equal(frameAt(0).portraitWide,1);
   assert.equal(frameAt(6).portraitWide,0);
+  assert.equal(frameAt(10).portraitSettle,0);
+  assert.equal(frameAt(14).portraitSettle,1);
   assert.equal(frameAt(19).returnInk,0);
   assert.equal(frameAt(20).proofExit,1);
 });

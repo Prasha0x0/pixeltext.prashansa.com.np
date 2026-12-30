@@ -82,8 +82,8 @@ function updateCopy() {
       }
       if (!poster && !img.hasAttribute('src') && (j===i || (j===next && end-time<1.5))) {
         const id=chapters[j].id;
-        const source=img.parentElement?.querySelector('source');
-        if(source) source.srcset='/film/'+id+'-portrait.webp';
+        for (const source of img.parentElement!.querySelectorAll('source'))
+          source.srcset=source.dataset.file!;
         img.src='/film/'+id+'.webp';
       }
       const level = String(Math.round(opacity * 1000) / 1000);
@@ -120,9 +120,10 @@ function useStills() {
       img.alt = '';
       img.decoding='async';
       const picture = document.createElement('picture');
-      if (stills.dataset.portraits?.split(' ').includes(chapter.id)) {
+      for (const format of ['compact','portrait']) {
         const source = document.createElement('source');
-        source.media = phone.media;
+        source.media = phone.media + (format==='compact' ? ' and (max-height: 650px)' : '');
+        source.dataset.file='/film/'+chapter.id+'-'+format+'.webp';
         picture.append(source);
       }
       picture.append(img);
@@ -332,7 +333,9 @@ range.addEventListener('keydown', (event) => {
 });
 for (const mark of root.querySelectorAll<HTMLElement>('.marks span'))
   mark.style.left = (Number(mark.dataset.time) / duration) * 100 + '%';
-new ResizeObserver(configure).observe(art);
+const framingObserver=new ResizeObserver(configure);
+for (const element of [art,root.querySelector('.film-copy')!,root.querySelector('.transport')!])
+  framingObserver.observe(element);
 new MutationObserver(configure).observe(document.documentElement, {
   attributes: true,
   attributeFilter: ['data-theme'],

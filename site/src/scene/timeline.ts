@@ -26,6 +26,7 @@ export function frameAt(seconds:number) {
     proofExit:ease(17.5,19.65,t),
     returnInk:ease(19.65,21,t),
     portraitWide:1-ease(3.4,5.5,t)+ease(17.5,20.7,t),
+    portraitSettle:ease(10.6,13.4,t),
     pullback:ease(11.4,15.6,t)*(1-ease(17.4,20.5,t)),
     mark:ease(9.35,9.85,t)*back,
     fall:ease(9.95,10.65,t)*back,

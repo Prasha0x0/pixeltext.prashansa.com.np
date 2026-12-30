@@ -75,13 +75,33 @@ try {
     await page.click("[data-sample="+sample+"]");
     await result.waitFor();
     assert.ok((await page.inputValue("#text")).trim());
-    if(sample==="tea-card") assert.match(await page.inputValue("#text"),/चिया/);
+    if (sample==="tea-card") {
+      assert.match(await page.inputValue("#text"),/चिया/);
+      const attribution = page.locator("#read-settings");
+      const original = await attribution.innerText();
+      assert.match(original,/नेपाली \+ English · Text block/);
+      assert.match(await page.locator("#notice").innerText(),/sample uses/);
+      await page.selectOption("#language","jpn");
+      await page.selectOption("#layout","8");
+      assert.equal(await page.locator("#notice").innerText(),"");
+      assert.equal(await attribution.innerText(),original);
+      await page.click("#run");
+      await page.waitForFunction(()=>!document.querySelector("#run").disabled);
+      assert.ok(await result.isVisible());
+      assert.match(await attribution.innerText(),/日本語 · Single word · Enhance contrast off · Enlarge small pictures off/);
+      assert.deepEqual(errors,[]);
+    }
     if (sample==="receipt") {
       await page.waitForSelector("#reading-effect:visible");
       assert.ok(await page.locator("#copy").isEnabled());
       await page.waitForSelector("#reading-effect",{state:"hidden",timeout:8000});
     }
   }
+  await page.getByRole("button",{name:"tea-card",exact:true}).click();
+  assert.match(await result.locator("#read-settings").innerText(),/日本語 · Single word/);
+  assert.equal(await page.locator("#notice").innerText(),"");
+  await page.getByRole("button",{name:"menu",exact:true}).click();
+  assert.match(await result.locator("#read-settings").innerText(),/नेपाली \+ English · Text block/);
   const menu = JSON.parse(await readFile("../results/menu.json","utf8"));
   assert.equal(await page.inputValue("#text"),menu.text);
   const boxes = await page.locator("#boxes rect").evaluateAll(rects=>rects.map(rect=>{
@@ -172,7 +192,7 @@ try {
   for (const h of hits) {
     assert.equal(h.method,"GET"); assert.equal(h.body,false);
     assert.ok(await stat("dist"+h.path),"Request targets a built asset");
-    assert.match(h.path,/^\/(?:lab\/|favicon\.svg|site\.webmanifest|theme-init\.js|fonts\/(?:[\w.-]+\.(?:woff2|ttf|css))|_astro\/[\w.-]+\.(?:js|css)|samples\/(?:menu\.png|tea-card\.webp)|ocr\/(?:models\.json|tesseract\.esm\.min\.js|worker\.min\.js|core\/[\w.-]+\.js|lang\/(?:nep|eng)\.traineddata\.gz))$/);
+    assert.match(h.path,/^\/(?:lab\/|favicon\.svg|site\.webmanifest|theme-init\.js|fonts\/(?:[\w.-]+\.(?:woff2|ttf|css))|_astro\/[\w.-]+\.(?:js|css)|samples\/(?:menu\.png|tea-card\.webp)|ocr\/(?:models\.json|tesseract\.esm\.min\.js|worker\.min\.js|core\/[\w.-]+\.js|lang\/(?:nep|eng|jpn)\.traineddata\.gz))$/);
   }
   if (process.argv.includes("--record")) await writeFile("../results/requests.json",JSON.stringify({scenario:"Cold English article after opening the lab",requests:records},null,2)+"\n");
   else {

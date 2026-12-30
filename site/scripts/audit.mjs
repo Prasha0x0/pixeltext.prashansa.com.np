@@ -145,9 +145,7 @@ if (parts.includes('lighthouse')) {
                       screen.height === innerHeight &&
                       screen.left === 0 &&
                       art.width === screen.width &&
-                      (matchMedia('(max-width: 650px) and (orientation: portrait)').matches
-                        ? art.top >= copy.bottom && art.bottom <= controls.top && art.height > 0
-                        : art.height === screen.height),
+                      art.left === screen.left && art.top === screen.top && art.height === screen.height,
                     fits: copy.top >= bounds('.mast').bottom - 1 && copy.bottom <= controls.top + 1,
                     targets: [
                       ...document.querySelectorAll('#still-toggle, .transport :is(button,input,a,summary)'),

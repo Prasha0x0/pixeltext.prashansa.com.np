@@ -5,6 +5,7 @@ import type { Word } from '../lab/engine';
 import {drawing, printWord} from './word-mask';
 import {batchWords} from './word-batch';
 import {frameAt} from './timeline';
+import {makeDesk} from './desk';
 import { paperSurface } from './surfaces';
 
 // Retain the subpixel outline while removing vertices along straight ink edges.
@@ -84,8 +85,17 @@ const paperFragment = `
     float grid=smoothstep(.42,.5,max(pixel.x,pixel.y))*ribbon*textureAmount;
     vec3 light=vec3(.055,.038,.028)+daylight*vec3(.022,.019,.017)
       +wash*vec3(.65,.445,.25)+ribbon*vec3(.12,.38,.46)+cut*vec3(.35,.57,.65);
+    #ifdef PORTRAIT
+    // Bounced light from the desk keeps the whole sheet visible in portrait.
+    light += vec3(.22,.17,.115) * (.88 + .38 * daylight + .12 * sin(p.y*.005));
+    #endif
     float shade=texture2D(shadow,uv).a*(1.-smoothstep(reveal-4.,reveal+8.,p.y));
-    vec3 color=texture2D(sheet,uv).rgb * mix(light,vec3(.61,.49,.35),separation*.78);
+    vec2 stockUV=uv;
+    #ifdef PORTRAIT
+    // Continue the unprinted stock above the first row of the original menu.
+    if (p.y<0.) stockUV.y=1.-abs(mod(-p.y,44.)-22.)/size.y;
+    #endif
+    vec3 color=texture2D(sheet,stockUV).rgb * mix(light,vec3(.61,.49,.35),separation*.78);
     gl_FragColor=vec4(color*relief*(1.-.21*grid)*(1.-shade*.8*shadowStrength),1.);
     #include <colorspace_fragment>
   }`;
@@ -167,14 +177,33 @@ export function createInkRelief(data: SceneData) {
   const batch=batchWords(geometry,words.map(w=>w.confidence<90),low);
   world.add(batch.mesh);
   const shadow=new T.CanvasTexture(stock.canvas);
-  const paperWidth=Math.min(width,Math.max(...words.map(w=>w.box[2]))+80);
+  const printLeft=Math.min(...words.map(w=>w.box[0]));
+  const printRight=Math.max(...words.map(w=>w.box[2]));
+  const printTop=Math.min(...words.map(w=>w.box[1]));
+  const paperWidth=Math.min(width,printRight+80);
   const proofOffset=paperWidth+20;
+  const margin=125;
+  const desk=makeDesk(paperWidth,height,margin);
+  world.add(desk);
 
   const material = new T.ShaderMaterial({
     defines:low?{DRAFT_PAPER:1}:{},
-    vertexShader:'varying vec2 page; void main(){page=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    vertexShader:`
+      varying vec2 page;
+      uniform float margin;
+      uniform vec2 size;
+      void main() {
+        page=uv;
+        vec3 point=position;
+        #ifdef PORTRAIT
+        float extra=uv.y*margin;
+        page.y+=extra/size.y;
+        point.y+=extra;
+        #endif
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(point,1.);
+      }`,
     fragmentShader:paperFragment,
-    uniforms:{sheet:{value:sheet},size:{value:new T.Vector2(width,height)},anchor:{value:anchor.clone()},daylight:{value:0},shadow:{value:shadow},trim:{value:paperWidth/width},reveal:{value:0},separation:{value:0},shadowStrength:{value:1}}
+    uniforms:{margin:{value:margin},sheet:{value:sheet},size:{value:new T.Vector2(width,height)},anchor:{value:anchor.clone()},daylight:{value:0},shadow:{value:shadow},trim:{value:paperWidth/width},reveal:{value:0},separation:{value:0},shadowStrength:{value:1}}
   });
   const plane = new T.PlaneGeometry(paperWidth,height);
   const page = new T.Mesh(plane,material);
@@ -199,22 +228,24 @@ export function createInkRelief(data: SceneData) {
   const noteMesh=new T.Mesh(new T.PlaneGeometry(58,23),noteMaterial);
   noteMesh.frustumCulled=false;
   world.add(noteMesh);
-  let viewportW=1,viewportH=1,focusY=.61;
-  let captionAbove=false;
+  let viewportW=1,viewportH=1;
+  let copyBottom=0, controlsTop=1, phone=false;
+  const projected = new T.Vector3();
   const target=new T.Vector3(),direction=new T.Vector3();
 
   function seek(seconds:number) {
     const f=frameAt(seconds);
-    const aspect=viewportW/viewportH,phone=captionAbove || aspect<.85;
+    const aspect=viewportW/viewportH;
     const scan=T.MathUtils.lerp(anchor.y,errorY+18,f.sweep);
     material.uniforms.anchor.value.set(T.MathUtils.lerp(anchor.x,errorX,f.sweep),scan);
     // Carry the finished proof off the right edge as the camera returns.
     // Raise the opening ink again only after the proof is out of view.
     const backToInk = f.proofExit === 1;
-    const proof = backToInk ? 0 : f.settle;
+    const settle=phone ? f.portraitSettle : f.settle;
+    const proof=backToInk ? 0 : settle;
     const offset = proof*proofOffset*(1+.42*f.proofExit);
     material.uniforms.reveal.value=(backToInk?anchor.y:scan)+36;
-    material.uniforms.separation.value=f.settle*(1-f.proofExit);
+    material.uniforms.separation.value=settle*(1-f.proofExit);
     material.uniforms.shadowStrength.value=backToInk ? f.returnInk : 1-proof;
     batch.setSeparation(proof);
     for(const [i,{word,cx,cy,hero}] of actors.entries()) {
@@ -239,31 +270,80 @@ export function createInkRelief(data: SceneData) {
     noteMesh.position.set(er+34,-errorY+slip,1);
     noteMaterial.opacity=backToInk ? 0 : f.mark*(1-proof);
     noteMesh.scale.setScalar(noteMaterial.opacity>.01?1:0);
-    const portraitWide=phone ? f.portraitWide : 0;
-    const nearWidth=phone?T.MathUtils.lerp(158,400,portraitWide):Math.max(213,aspect*128);
-    const wideWidth=Math.max((proofOffset+paperWidth)*(phone?1.18:1.65),height*aspect*1.22);
-    const viewWidth=T.MathUtils.lerp(nearWidth*(1+.92*f.widen),wideWidth,f.pullback)*(1-.20*f.glide);
-    const distance=viewWidth/(2*Math.tan(T.MathUtils.degToRad(camera.fov/2))*aspect);
-    const nearX=T.MathUtils.lerp(anchor.x+26*f.track,errorX+9,f.sweep);
-    const nearY=T.MathUtils.lerp(anchor.y-4*f.track,errorY-8,f.sweep);
-    target.set(T.MathUtils.lerp(nearX+27*portraitWide,proofOffset-35,f.pullback),
-      -T.MathUtils.lerp(nearY+42*portraitWide,height*(.5+.18*f.glide),f.pullback),7);
-    direction.set(-.33+.29*f.pullback+.15*portraitWide,
-      -.82+.65*f.pullback+.27*portraitWide,.57+.42*f.pullback+.24*portraitWide).normalize();
-    camera.position.copy(target).addScaledVector(direction,distance);
-    camera.lookAt(target);
-    camera.setViewOffset(viewportW,viewportH,-viewportW*(phone?.04:.19),-viewportH*(phone?focusY-.5:-.015),viewportW,viewportH);
+    if (phone) {
+      // Look along the card toward its heading. As the ink separates, track
+      // the proof across the desk, keeping the failed footer in the frame.
+      target.set(paperWidth*(.46+.035*f.track)+offset*.84*proof*(1-f.proofExit),
+        -height*(.4+.16*f.sweep), 4);
+      direction.set(-.19+.16*f.pullback, -.98+.63*f.pullback,
+        .65-.36*f.sweep+.66*f.pullback).normalize();
+      camera.position.copy(target).addScaledVector(direction, 1190+280*f.pullback);
+      camera.lookAt(target);
+      camera.clearViewOffset();
+      camera.aspect=aspect;
+      camera.zoom=1;
+      camera.updateProjectionMatrix();
+      camera.updateMatrixWorld();
+
+      // Fit the printed area in the space below the copy. Perspective lets
+      // the near end of the card extend beyond the frame during the opening.
+      const projectY=(x:number,y:number,z:number)=>projected.set(x,y,z).project(camera).y;
+      const visibleOffset=offset*(1-f.proofExit);
+      // The printed face rises by at most 16 units, on a baseline lifted
+      // by another 21 when the proof settles beside the paper.
+      const high=Math.max(projectY(printLeft,-printTop,38),projectY(printRight+visibleOffset,-printTop,38));
+      const depth=height*(.40+.59*f.sweep);
+      const low=Math.min(projectY(0,-depth,0),projectY(paperWidth+visibleOffset,-depth,0));
+      const gutter=7;
+      const room=Math.max(1,controlsTop-copyBottom-2*gutter);
+      const fitHeight=2*room/(viewportH*(high-low));
+      const fitWidth=(2*Math.tan(T.MathUtils.degToRad(camera.fov/2))*aspect*
+        camera.position.distanceTo(target))/(paperWidth*(.64+.87*f.pullback));
+      camera.zoom=Math.min(fitWidth,fitHeight);
+      const projectedTop=(1-high*camera.zoom)*viewportH/2;
+      camera.setViewOffset(viewportW,viewportH,0,projectedTop-copyBottom-gutter,viewportW,viewportH);
+    } else {
+      camera.zoom=1;
+      const narrow=aspect<.85;
+      const portraitWide=narrow ? f.portraitWide : 0;
+      const nearWidth=narrow ? T.MathUtils.lerp(158,400,portraitWide) : Math.max(213,aspect*128);
+      const wideWidth=Math.max((proofOffset+paperWidth)*(narrow ? 1.18 : 1.65),height*aspect*1.22);
+      const viewWidth=T.MathUtils.lerp(nearWidth*(1+.92*f.widen),wideWidth,f.pullback)*(1-.20*f.glide);
+      const distance=viewWidth/(2*Math.tan(T.MathUtils.degToRad(camera.fov/2))*aspect);
+      const nearX=T.MathUtils.lerp(anchor.x+26*f.track,errorX+9,f.sweep);
+      const nearY=T.MathUtils.lerp(anchor.y-4*f.track,errorY-8,f.sweep);
+      target.set(T.MathUtils.lerp(nearX+27*portraitWide,proofOffset-35,f.pullback),
+        -T.MathUtils.lerp(nearY+42*portraitWide,height*(.5+.18*f.glide),f.pullback),7);
+      direction.set(-.33+.29*f.pullback+.15*portraitWide,
+        -.82+.65*f.pullback+.27*portraitWide,.57+.42*f.pullback+.24*portraitWide).normalize();
+      camera.position.copy(target).addScaledVector(direction,distance);
+      camera.lookAt(target);
+      const focusY=T.MathUtils.clamp((copyBottom+controlsTop)/(2*viewportH),.50,.68);
+      camera.setViewOffset(viewportW,viewportH,-viewportW*(narrow ? .04 : .19),
+        -viewportH*(narrow ? focusY-.5 : -.015),viewportW,viewportH);
+    }
     camera.updateProjectionMatrix();
   }
   camera.far=10000;
   return {world,camera,seek,resize(w:number,h:number,framing?:{top:number;bottom:number}){
       viewportW=w;viewportH=h;
-      // A phone’s caption has its own row, even when the remaining canvas is wide.
-      captionAbove=framing !== undefined && framing.top <= 0;
-      focusY=framing?T.MathUtils.clamp((framing.top+framing.bottom)/(2*h),.50,.68):.61;
+      const portrait=w<=650 && w<=h;
+      if (portrait!==phone) {
+        phone=portrait;
+        if (phone) material.defines.PORTRAIT=1;
+        else delete material.defines.PORTRAIT;
+        material.needsUpdate=true;
+      }
+      desk.visible=phone;
+      copyBottom=framing?.top ?? h*.30;
+      controlsTop=framing?.bottom ?? h*.87;
     },
-    setTheme(dark:boolean){material.uniforms.daylight.value=dark?0:1;},
+    setTheme(dark:boolean){
+      material.uniforms.daylight.value=dark?0:1;
+      desk.material.uniforms.daylight.value=dark?0:1;
+    },
     dispose(){
+      desk.material.dispose();desk.geometry.dispose();
       batch.dispose();plane.dispose();underline.geometry.dispose();
       material.dispose();underline.material.dispose();
       noteMesh.geometry.dispose();noteMaterial.dispose();noteTexture.dispose();

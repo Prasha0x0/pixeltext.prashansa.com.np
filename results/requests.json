@@ -9,7 +9,7 @@
     {
       "method": "GET",
       "path": "/ocr/worker.min.js",
-      "bytes": 111975
+      "bytes": 112543
     },
     {
       "method": "GET",

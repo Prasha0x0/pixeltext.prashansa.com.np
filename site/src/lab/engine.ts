@@ -94,7 +94,7 @@ export class Reader {
       });
       this.language = settings.lang;
     }
-    await this.worker.setParameters({tessedit_pageseg_mode: settings.psm as PSM, classify_enable_learning: "0"});
+    await this.worker.setParameters({tessedit_pageseg_mode: settings.psm as PSM});
     const {data} = await this.worker.recognize(canvas, {}, {text: true, blocks: true});
     const sx = width / canvas.width, sy = height / canvas.height;
     const words: Word[] = [];
