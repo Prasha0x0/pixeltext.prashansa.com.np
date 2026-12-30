@@ -15,7 +15,7 @@ const config = {
     {id:'paper',start:0,still:2,label:'Paper',title:'Lift the words off a picture',detail:'Read this tea menu in English and Nepali.',reading:'The light grazes the headline stroke of the Nepali word for tea. The raised ink stands over the place where the reader found it.'},
     {id:'scan',start:4,still:7,label:'Scan',title:'Each word has an address',detail:'The beam finds the places where the reader saw ink.',reading:'Letters rise inside their original boxes. Box height and confidence both affect how far they rise.'},
     {id:'proof',start:9.35,still:10.6,label:'Proof',title:'Keep the mistake in sight',detail:'The first box the reader finds in the blurred footer says “qT”.',reading:'The lifted words face forward. Amber type and a dotted underline mark an uncertain reading.'},
-    {id:'return',start:17,still:17.2,label:'Return',title:'Back to the page',detail:'Follow the marked word back to the ink.',reading:'The clean reading settles beside the original menu. The camera returns to the raised strokes in the milk tea line.'}],
+    {id:'return',start:17,still:17.2,label:'Return',title:'Back to the page',detail:'The beam goes back over the menu.',reading:'The clean reading settles beside the original menu. The camera returns to the raised strokes in the milk tea line.'}],
     poster:{wide:0,tall:0,og:7,card:0},loop:{start:0,travel:6.4,length:7}}
 };
 export const routes=['/','/lab/','/paper/','/about/'];

@@ -51,7 +51,7 @@ textarea {padding:.6rem;}
 #lab .drop-target:is(:hover,.over) {background:color-mix(in srgb,var(--accent) 15%,var(--paper))}
 .drop-target strong {font:450 clamp(1.6rem,3vw,2.4rem) var(--display)}
 .drop-target span:last-child {font-size:.9rem}
-.drop-symbol {font:1.6rem Georgia;color:var(--accent);border-bottom:1px solid;width:1.4em;text-align:center}
+.drop-symbol {font:1.6rem Georgia;color:var(--accent);border-bottom:1px solid;width:1.4em;margin-bottom:.45rem;text-align:center}
 .alternate-inputs {display:grid;grid-template-columns:1fr 1fr}
 .alternate-inputs button {border-top:0}
 .sample-card {padding:0;border:0;text-align:left;width:100%;background:transparent}
