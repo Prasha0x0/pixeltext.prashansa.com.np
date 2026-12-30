@@ -2,6 +2,8 @@
 
 # PixelText
 
+[Live site](https://pixeltext.prashansa.com.np) · [WIA](https://wia.prashansa.com.np) · [Portfolio](https://prashansa.com.np)
+
 PixelText extracts text from pictures in your browser. On the synthetic Nepali lines, selecting Nepali alone gave a mean word error rate of **1.5%**. Selecting Nepali and English together raised it to **5.0%**. The bilingual setting is useful when both scripts are on the page. [Measured settings](results/summary.json)
 
 ## Try a picture

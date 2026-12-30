@@ -23,8 +23,10 @@ export async function checkPhoneFilm(origin, browser, mode) {
         await page.setViewportSize({ width, height });
         if (!scripted) await page.reload();
         const poster=page.locator('.film-poster img');
-        await poster.evaluate(img=>img.decode());
         const asset=height<=650 ? 'compact' : 'tall';
+        // The browser swaps the picture source some time after the viewport changes.
+        for (let i=0; i<50 && !(await poster.evaluate(img=>img.currentSrc)).endsWith('/'+asset+'.webp'); i++) await page.waitForTimeout(100);
+        await poster.evaluate(img=>img.decode());
         assert.ok((await poster.evaluate(img=>img.currentSrc)).endsWith('/'+asset+'.webp'));
         let firstArt;
         for (const [seconds, chapter] of frames) {
